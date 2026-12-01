@@ -274,7 +274,7 @@ function playMatch(){
   var oc=byId[fx.opp],uc=byId[C.club];
   var pkg={me:{id:uc.id,name:cname(uc),squad:C.sq.map(livePl),xi:me.map(function(p){return p.id}),form:C.form||'4-3-3',tac:C.tac,cap:C.cap,pk:C.pk},
            opp:{id:oc.id,name:cname(oc),squad:osq.map(livePl),xi:opp.map(function(p){return p.id})},
-           ts:Date.now(),back:'coach.html'};
+           ts:Date.now(),back:'coach.html',fin:matchFin(fx.home)};
   C.pending={w:C.week,opp:fx.opp,home:fx.home,comp:fx.comp||null,k:fx.comp?C.comp[fx.comp].k:0};save();
   try{localStorage.setItem('de-live',JSON.stringify(pkg))}catch(e){}
   location.href='live.html';
@@ -474,7 +474,8 @@ var sub=null,ttab='pitch';
 function ensure(){
   if(!C)return;
   if(C.form===undefined)C.form='4-3-3';
-  if(!C.tac)C.tac={m:1,p:1,t:1};
+  if(!C.tac)C.tac={m:2,p:1,t:1,v:5};
+  if(C.tac.v!==5){C.tac.m=[1,2,3][C.tac.m]||2;C.tac.v=5}
   if(C.xp===undefined)C.xp=0;
   if(C.sav===undefined)C.sav=65;
   if(!C.inbox)C.inbox=[];
@@ -508,6 +509,7 @@ function genSpons(){
 }
 function msg(k,h,b){if(!C.inbox)C.inbox=[];C.inbox.unshift({k:k,h:h,b:b,w:C.week,y:C.year,r:0});if(C.inbox.length>60)C.inbox.length=60}
 function unread(){return (C.inbox||[]).filter(function(m){return !m.r}).length+(C.phase==='offers'?1:0)}
+function matchFin(home){var t=ticketIncome();return {home:!!home,tk:t.inc,att:t.att,sp:C.spon?Math.round(C.spon.amt/4):0,wg:Math.round(wageBill()/4)+C.fac.tr*2}}
 function afterMatch(ug,og,fx,home){
   var win=ug>og,dr=ug===og;
   C.xp+=win?30:dr?12:5;
@@ -607,7 +609,7 @@ function tacticsView(){
       return '<div class="slot" style="left:'+XY[i][0]*100+'%;top:'+XY[i][1]*100+'%" data-card="'+p.id+'"><div class="pc"><b>'+p.r+'</b><small>#'+(p.no||i+1)+'</small>'+(C.cap===p.id?'<em>C</em>':'')+'</div><i>'+esc(p.n.split(' ').slice(-1)[0])+'</i><s class="'+(f<60?'lo':f<80?'mid':'')+'">'+f+'%</s></div>'}).join('')+'</div>';
     h+='<div class="muted" style="margin-top:6px">التشكيل اللي مفيش فيه لاعيبة كفاية في مراكزهم بيتقفل.</div>';
   }else if(ttab==='instr'){
-    h+='<div class="card"><b>طريقة اللعب الأساسية</b><div class="row">'+['دفاعي','متوازن','هجومي'].map(function(n,i){return '<button class="btn s'+(C.tac.m===i?' on':'')+'" data-act="tac" data-k="m" data-v="'+i+'">'+n+'</button>'}).join('')+'</div></div>';
+    h+='<div class="card"><b>طريقة اللعب الأساسية</b><div class="row">'+['دفاعي جداً','دفاعي','متوازن','هجومي','هجومي جداً'].map(function(n,i){return '<button class="btn s'+(C.tac.m===i?' on':'')+'" data-act="tac" data-k="m" data-v="'+i+'">'+n+'</button>'}).join('')+'</div></div>';
     h+='<div class="card"><b>الضغط</b><div class="row">'+['واطي','متوسط','عالي'].map(function(n,i){return '<button class="btn s'+(C.tac.p===i?' on':'')+'" data-act="tac" data-k="p" data-v="'+i+'">'+n+'</button>'}).join('')+'</div></div>';
     h+='<div class="card"><b>الإيقاع</b><div class="row">'+['هادي','عادي','سريع'].map(function(n,i){return '<button class="btn s'+(C.tac.t===i?' on':'')+'" data-act="tac" data-k="t" data-v="'+i+'">'+n+'</button>'}).join('')+'</div></div><div class="muted">الإعدادات دي بتبدأ بيها الماتش، وتقدر تغيّرها وانت بتلعب.</div>';
   }else{
