@@ -1,0 +1,770 @@
+[
+ {
+  "id": "eng.1-afc-bournemouth",
+  "name": "AFC Bournemouth",
+  "short_name": "Bournemouth",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Dunstead Park"
+ },
+ {
+  "id": "eng.1-arsenal-fc",
+  "name": "Arsenal FC",
+  "short_name": "Arsenal",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Glenholm Park"
+ },
+ {
+  "id": "eng.1-aston-villa-fc",
+  "name": "Aston Villa FC",
+  "short_name": "Aston Villa",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Bramdale Park"
+ },
+ {
+  "id": "eng.1-brentford-fc",
+  "name": "Brentford FC",
+  "short_name": "Brentford",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Dunhaven Park"
+ },
+ {
+  "id": "eng.1-brighton-and-hove-albion-fc",
+  "name": "Brighton & Hove Albion FC",
+  "short_name": "Brighton",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Grimgate Park"
+ },
+ {
+  "id": "eng.1-chelsea-fc",
+  "name": "Chelsea FC",
+  "short_name": "Chelsea",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Wexmoor Arena"
+ },
+ {
+  "id": "eng.1-coventry-city-fc",
+  "name": "Coventry City FC",
+  "short_name": "Coventry City",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "The Fenbury Ground"
+ },
+ {
+  "id": "eng.1-crystal-palace-fc",
+  "name": "Crystal Palace FC",
+  "short_name": "Crystal Palace",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Wexcliff Arena"
+ },
+ {
+  "id": "eng.1-everton-fc",
+  "name": "Everton FC",
+  "short_name": "Everton",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "The Margate Ground"
+ },
+ {
+  "id": "eng.1-fulham-fc",
+  "name": "Fulham FC",
+  "short_name": "Fulham",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Thornvale Park"
+ },
+ {
+  "id": "eng.1-hull-city-afc",
+  "name": "Hull City AFC",
+  "short_name": "Hull City",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "The Ravenscroft Ground"
+ },
+ {
+  "id": "eng.1-ipswich-town-fc",
+  "name": "Ipswich Town FC",
+  "short_name": "Ipswich Town",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Oakbridge Arena"
+ },
+ {
+  "id": "eng.1-leeds-united-fc",
+  "name": "Leeds United FC",
+  "short_name": "Leeds United",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Ingbury Stadium"
+ },
+ {
+  "id": "eng.1-liverpool-fc",
+  "name": "Liverpool FC",
+  "short_name": "Liverpool",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "The Belridge Ground"
+ },
+ {
+  "id": "eng.1-manchester-city-fc",
+  "name": "Manchester City FC",
+  "short_name": "Man City",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Kirkbury Arena"
+ },
+ {
+  "id": "eng.1-manchester-united-fc",
+  "name": "Manchester United FC",
+  "short_name": "Man United",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Penmoor Park"
+ },
+ {
+  "id": "eng.1-newcastle-united-fc",
+  "name": "Newcastle United FC",
+  "short_name": "Newcastle",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Ravensridge Arena"
+ },
+ {
+  "id": "eng.1-nottingham-forest-fc",
+  "name": "Nottingham Forest FC",
+  "short_name": "Nott'm Forest",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Yarridge Park"
+ },
+ {
+  "id": "eng.1-sunderland-afc",
+  "name": "Sunderland AFC",
+  "short_name": "Sunderland",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Fairmarsh Park"
+ },
+ {
+  "id": "eng.1-tottenham-hotspur-fc",
+  "name": "Tottenham Hotspur FC",
+  "short_name": "Tottenham",
+  "league_id": "eng.1",
+  "country": "England",
+  "stadium": "Kelwick Stadium"
+ },
+ {
+  "id": "es.1-athletic-club",
+  "name": "Athletic Club",
+  "short_name": "Athletic Club",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Hollwell"
+ },
+ {
+  "id": "es.1-ca-osasuna",
+  "name": "CA Osasuna",
+  "short_name": "Osasuna",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Kelcliff"
+ },
+ {
+  "id": "es.1-club-atletico-de-madrid",
+  "name": "Club Atlético de Madrid",
+  "short_name": "Atlético Madrid",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Stoneford"
+ },
+ {
+  "id": "es.1-deportivo-alaves",
+  "name": "Deportivo Alavés",
+  "short_name": "Alavés",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Belstead"
+ },
+ {
+  "id": "es.1-elche-cf",
+  "name": "Elche CF",
+  "short_name": "Elche",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Carreach"
+ },
+ {
+  "id": "es.1-fc-barcelona",
+  "name": "FC Barcelona",
+  "short_name": "Barcelona",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Ravensvale"
+ },
+ {
+  "id": "es.1-getafe-cf",
+  "name": "Getafe CF",
+  "short_name": "Getafe",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Ravensholm"
+ },
+ {
+  "id": "es.1-levante-ud",
+  "name": "Levante UD",
+  "short_name": "Levante",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Carhaven"
+ },
+ {
+  "id": "es.1-malaga-cf",
+  "name": "Málaga CF",
+  "short_name": "Málaga",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Thornmoor"
+ },
+ {
+  "id": "es.1-rc-celta-de-vigo",
+  "name": "RC Celta de Vigo",
+  "short_name": "Celta Vigo",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Glenwick"
+ },
+ {
+  "id": "es.1-rc-deportivo-la-coruna",
+  "name": "RC Deportivo La Coruña",
+  "short_name": "Deportivo",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Fairgate"
+ },
+ {
+  "id": "es.1-rcd-espanyol-de-barcelona",
+  "name": "RCD Espanyol de Barcelona",
+  "short_name": "Espanyol",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Hartmoor"
+ },
+ {
+  "id": "es.1-rayo-vallecano-de-madrid",
+  "name": "Rayo Vallecano de Madrid",
+  "short_name": "Rayo Vallecano",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Wexholm"
+ },
+ {
+  "id": "es.1-real-betis-balompie",
+  "name": "Real Betis Balompié",
+  "short_name": "Real Betis",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Penbridge"
+ },
+ {
+  "id": "es.1-real-madrid-cf",
+  "name": "Real Madrid CF",
+  "short_name": "Real Madrid",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Northdale"
+ },
+ {
+  "id": "es.1-real-racing-club-de-santander",
+  "name": "Real Racing Club de Santander",
+  "short_name": "Racing Santander",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Hollhaven"
+ },
+ {
+  "id": "es.1-real-sociedad-de-futbol",
+  "name": "Real Sociedad de Fútbol",
+  "short_name": "Real Sociedad",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Yarhollow"
+ },
+ {
+  "id": "es.1-sevilla-fc",
+  "name": "Sevilla FC",
+  "short_name": "Sevilla",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Kirkworth"
+ },
+ {
+  "id": "es.1-valencia-cf",
+  "name": "Valencia CF",
+  "short_name": "Valencia",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio Glenmoor"
+ },
+ {
+  "id": "es.1-villarreal-cf",
+  "name": "Villarreal CF",
+  "short_name": "Villarreal",
+  "league_id": "es.1",
+  "country": "Spain",
+  "stadium": "Estadio de Ingdale"
+ },
+ {
+  "id": "it.1-ac-milan",
+  "name": "AC Milan",
+  "short_name": "Milan",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Ingfield"
+ },
+ {
+  "id": "it.1-ac-monza",
+  "name": "AC Monza",
+  "short_name": "Monza",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Draycliff"
+ },
+ {
+  "id": "it.1-acf-fiorentina",
+  "name": "ACF Fiorentina",
+  "short_name": "Fiorentina",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Stonemarsh"
+ },
+ {
+  "id": "it.1-as-roma",
+  "name": "AS Roma",
+  "short_name": "Roma",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Belwell"
+ },
+ {
+  "id": "it.1-atalanta-bc",
+  "name": "Atalanta BC",
+  "short_name": "Atalanta",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Northstead"
+ },
+ {
+  "id": "it.1-bologna-fc-1909",
+  "name": "Bologna FC 1909",
+  "short_name": "Bologna",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Drayridge"
+ },
+ {
+  "id": "it.1-cagliari-calcio",
+  "name": "Cagliari Calcio",
+  "short_name": "Cagliari",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Grimstead"
+ },
+ {
+  "id": "it.1-como-1907",
+  "name": "Como 1907",
+  "short_name": "Como",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Grimworth"
+ },
+ {
+  "id": "it.1-fc-internazionale-milano",
+  "name": "FC Internazionale Milano",
+  "short_name": "Inter",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Ingdale"
+ },
+ {
+  "id": "it.1-frosinone-calcio",
+  "name": "Frosinone Calcio",
+  "short_name": "Frosinone",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Larkfield"
+ },
+ {
+  "id": "it.1-genoa-cfc",
+  "name": "Genoa CFC",
+  "short_name": "Genoa",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Ashmarsh"
+ },
+ {
+  "id": "it.1-juventus-fc",
+  "name": "Juventus FC",
+  "short_name": "Juventus",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Caldford"
+ },
+ {
+  "id": "it.1-parma-calcio-1913",
+  "name": "Parma Calcio 1913",
+  "short_name": "Parma",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Marworth"
+ },
+ {
+  "id": "it.1-ss-lazio",
+  "name": "SS Lazio",
+  "short_name": "Lazio",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Grimwick"
+ },
+ {
+  "id": "it.1-ssc-napoli",
+  "name": "SSC Napoli",
+  "short_name": "Napoli",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Beldale"
+ },
+ {
+  "id": "it.1-torino-fc",
+  "name": "Torino FC",
+  "short_name": "Torino",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Caldwell"
+ },
+ {
+  "id": "it.1-us-lecce",
+  "name": "US Lecce",
+  "short_name": "Lecce",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Grimhaven"
+ },
+ {
+  "id": "it.1-us-sassuolo-calcio",
+  "name": "US Sassuolo Calcio",
+  "short_name": "Sassuolo",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Harthollow"
+ },
+ {
+  "id": "it.1-udinese-calcio",
+  "name": "Udinese Calcio",
+  "short_name": "Udinese",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Thornwick"
+ },
+ {
+  "id": "it.1-venezia-fc",
+  "name": "Venezia FC",
+  "short_name": "Venezia",
+  "league_id": "it.1",
+  "country": "Italy",
+  "stadium": "Stadio Oakreach"
+ },
+ {
+  "id": "de.1-1-fc-koln",
+  "name": "1. FC Köln",
+  "short_name": "Köln",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Oakwellstadion"
+ },
+ {
+  "id": "de.1-1-fc-union-berlin",
+  "name": "1. FC Union Berlin",
+  "short_name": "Union Berlin",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Brambridgestadion"
+ },
+ {
+  "id": "de.1-1-fsv-mainz-05",
+  "name": "1. FSV Mainz 05",
+  "short_name": "Mainz 05",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Arena Ravensbridge"
+ },
+ {
+  "id": "de.1-bayer-04-leverkusen",
+  "name": "Bayer 04 Leverkusen",
+  "short_name": "Leverkusen",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Penwickstadion"
+ },
+ {
+  "id": "de.1-borussia-dortmund",
+  "name": "Borussia Dortmund",
+  "short_name": "Dortmund",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Arena Ravensbury"
+ },
+ {
+  "id": "de.1-borussia-monchengladbach",
+  "name": "Borussia Mönchengladbach",
+  "short_name": "Gladbach",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Arena Oakhaven"
+ },
+ {
+  "id": "de.1-eintracht-frankfurt",
+  "name": "Eintracht Frankfurt",
+  "short_name": "Frankfurt",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Glencroftstadion"
+ },
+ {
+  "id": "de.1-fc-augsburg",
+  "name": "FC Augsburg",
+  "short_name": "Augsburg",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Linworthstadion"
+ },
+ {
+  "id": "de.1-fc-bayern-munchen",
+  "name": "FC Bayern München",
+  "short_name": "Bayern München",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Arena Carmoor"
+ },
+ {
+  "id": "de.1-fc-schalke-04",
+  "name": "FC Schalke 04",
+  "short_name": "Schalke 04",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Arena Oakreach"
+ },
+ {
+  "id": "de.1-hamburger-sv",
+  "name": "Hamburger SV",
+  "short_name": "Hamburger SV",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Penhollowstadion"
+ },
+ {
+  "id": "de.1-rb-leipzig",
+  "name": "RB Leipzig",
+  "short_name": "RB Leipzig",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Arena Lincliff"
+ },
+ {
+  "id": "de.1-sc-freiburg",
+  "name": "SC Freiburg",
+  "short_name": "Freiburg",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Arena Grimworth"
+ },
+ {
+  "id": "de.1-sc-paderborn-07",
+  "name": "SC Paderborn 07",
+  "short_name": "Paderborn",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Arena Stonecroft"
+ },
+ {
+  "id": "de.1-sv-07-elversberg",
+  "name": "SV 07 Elversberg",
+  "short_name": "Elversberg",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Larkbridgestadion"
+ },
+ {
+  "id": "de.1-sv-werder-bremen",
+  "name": "SV Werder Bremen",
+  "short_name": "Werder Bremen",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Larkreachstadion"
+ },
+ {
+  "id": "de.1-tsg-1899-hoffenheim",
+  "name": "TSG 1899 Hoffenheim",
+  "short_name": "Hoffenheim",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Hollholmstadion"
+ },
+ {
+  "id": "de.1-vfb-stuttgart",
+  "name": "VfB Stuttgart",
+  "short_name": "Stuttgart",
+  "league_id": "de.1",
+  "country": "Germany",
+  "stadium": "Elmwellstadion"
+ },
+ {
+  "id": "fr.1-aj-auxerre",
+  "name": "AJ Auxerre",
+  "short_name": "Auxerre",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Bramholm"
+ },
+ {
+  "id": "fr.1-as-monaco-fc",
+  "name": "AS Monaco FC",
+  "short_name": "Monaco",
+  "league_id": "fr.1",
+  "country": "Monaco",
+  "stadium": "Stade Drayford"
+ },
+ {
+  "id": "fr.1-angers-sco",
+  "name": "Angers SCO",
+  "short_name": "Angers",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Mardale"
+ },
+ {
+  "id": "fr.1-es-troyes-ac",
+  "name": "ES Troyes AC",
+  "short_name": "Troyes",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Wexcliff"
+ },
+ {
+  "id": "fr.1-fc-lorient",
+  "name": "FC Lorient",
+  "short_name": "Lorient",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Elmvale"
+ },
+ {
+  "id": "fr.1-le-havre-ac",
+  "name": "Le Havre AC",
+  "short_name": "Le Havre",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Ingfield"
+ },
+ {
+  "id": "fr.1-le-mans-fc",
+  "name": "Le Mans FC",
+  "short_name": "Le Mans",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Bramfield"
+ },
+ {
+  "id": "fr.1-lille-osc",
+  "name": "Lille OSC",
+  "short_name": "Lille",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Fairhaven"
+ },
+ {
+  "id": "fr.1-ogc-nice",
+  "name": "OGC Nice",
+  "short_name": "Nice",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Duncroft"
+ },
+ {
+  "id": "fr.1-olympique-lyonnais",
+  "name": "Olympique Lyonnais",
+  "short_name": "Lyon",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Kelwick"
+ },
+ {
+  "id": "fr.1-olympique-de-marseille",
+  "name": "Olympique de Marseille",
+  "short_name": "Marseille",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Wexbridge"
+ },
+ {
+  "id": "fr.1-paris-fc",
+  "name": "Paris FC",
+  "short_name": "Paris FC",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Hartbury"
+ },
+ {
+  "id": "fr.1-paris-saint-germain-fc",
+  "name": "Paris Saint-Germain FC",
+  "short_name": "PSG",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Hollhaven"
+ },
+ {
+  "id": "fr.1-rc-strasbourg-alsace",
+  "name": "RC Strasbourg Alsace",
+  "short_name": "Strasbourg",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Wexworth"
+ },
+ {
+  "id": "fr.1-racing-club-de-lens",
+  "name": "Racing Club de Lens",
+  "short_name": "Lens",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Thornwick"
+ },
+ {
+  "id": "fr.1-stade-brestois-29",
+  "name": "Stade Brestois 29",
+  "short_name": "Brest",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Yardale"
+ },
+ {
+  "id": "fr.1-stade-rennais-fc-1901",
+  "name": "Stade Rennais FC 1901",
+  "short_name": "Rennes",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Glenworth"
+ },
+ {
+  "id": "fr.1-toulouse-fc",
+  "name": "Toulouse FC",
+  "short_name": "Toulouse",
+  "league_id": "fr.1",
+  "country": "France",
+  "stadium": "Stade Ingwick"
+ }
+]
