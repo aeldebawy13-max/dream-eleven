@@ -2,15 +2,17 @@ plugins {
     id 'com.android.application'
 }
 
+def vc = ((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int) + 100
+
 android {
     namespace 'com.medanahlam.app'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.medanahlam.app'
+        applicationId 'com.medanahlam.game2'
         minSdk 23
         targetSdk 34
-        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger() + 100
+        versionCode vc
         versionName '0.1-match'
     }
 
