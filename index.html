@@ -61,7 +61,7 @@ function view(){var k=cur,h='';
  if(k=='more'){h='<h2>الباقي</h2><div class="card">النادي والمالية، الملعب والتذاكر، التدريب، الجوائز، الإعدادات: جايين بعد الماتش والقوائم.</div><button class="btn s" id="reset">ابدأ حفظ جديد</button>'}
  return h}
 function render(){nav();var m=document.getElementById('main');m.innerHTML=view();
- var pl=document.getElementById('play');if(pl)pl.onclick=function(){save();location.href='match.html?home='+encodeURIComponent(S.club)};
+ var pl=document.getElementById('play');if(pl)pl.onclick=function(){save();location.href='game3d.html?home='+encodeURIComponent(S.club)};
  m.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){S.mode=b.dataset.mode;save();render()}});
  m.querySelectorAll('[data-heal]').forEach(function(b){b.onclick=function(){var p=S.squad.find(function(x){return x.n==b.dataset.heal});var f=Math.max(50,Math.round(p.v*.2));if(S.budget<f){alert('الميزانية مش كفاية');return}S.budget-=f;p.inj=0;save();render()}});
  m.querySelectorAll('[data-buy]').forEach(function(b){b.onclick=function(){var i=+b.dataset.buy,p=S.market[i];if(S.budget<p.v){alert('الميزانية مش كفاية');return}S.budget-=p.v;S.market.splice(i,1);p.inj=0;S.squad.push(p);S.news.unshift({h:'تعاقد مع '+p.n,b:p.pos+' بتقييم '+p.r});save();render()}});
