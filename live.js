@@ -407,7 +407,7 @@ function fullTime(){
     stats:[S.t[0].stat,S.t[1].stat]};
   try{localStorage.setItem('de-result',JSON.stringify(res))}catch(e){}
   var res2=S.score[0]>S.score[1]?'فوز!':S.score[0]<S.score[1]?'خسارة':'تعادل';
-  $('endbox').innerHTML='<div>'+res2+'</div><div class="big">'+S.score[0]+' - '+S.score[1]+'</div><div>'+esc(S.t[0].name)+' ضد '+esc(S.t[1].name)+'</div>'+(star?'<div class="muted" style="margin-top:6px">نجم الماتش: '+esc(star.n)+'</div>':'')+'<div style="text-align:right;margin:10px 0">'+(lines.map(function(l){return '<div class="ev">'+esc(l)+'</div>'}).join('')||'<div class="muted">من غير أهداف أو كروت.</div>')+'</div><button class="bt on" style="padding:12px 26px;font-size:15px" id="bBack">رجوع للمدرب</button>';
+  $('endbox').innerHTML='<div>'+res2+'</div><div class="big">\u2066'+S.score[0]+' - '+S.score[1]+'\u2069</div><div>'+esc(S.t[0].name)+' ضد '+esc(S.t[1].name)+'</div>'+(star?'<div class="muted" style="margin-top:6px">نجم الماتش: '+esc(star.n)+'</div>':'')+'<div style="text-align:right;margin:10px 0">'+(lines.map(function(l){return '<div class="ev">'+esc(l)+'</div>'}).join('')||'<div class="muted">من غير أهداف أو كروت.</div>')+'</div><button class="bt on" style="padding:12px 26px;font-size:15px" id="bBack">رجوع للمدرب</button>';
   $('end').style.display='flex';$('bBack').onclick=function(){location.href=PK.back||'coach.html'};
   if(CR){CR.pause();CR=null}
 }
@@ -425,10 +425,10 @@ function frame(ts){
     }
     if(FRON&&SND&&!doSkip){ambT-=dt;if(ambT<=0){ambT=20+R()*20;if(vBusy<Date.now())playFr(frPick('amb'))}}
     S.min=Math.min(S.min,90);
-    $('mn').textContent=Math.floor(S.min)+"'";$('sc').textContent=S.score[0]+' - '+S.score[1];
+    $('mn').textContent=Math.floor(S.min)+"'";$('sc').textContent='\u2066'+S.score[0]+' - '+S.score[1]+'\u2069';
     if((frame.n=(frame.n||0)+1)%20===0&&(tab==='ev'||tab==='stat'||tab==='sub'&&!pausedByPanel))renderBody();
   }
-  $('mn').textContent=Math.floor(S.min)+"'";$('sc').textContent=S.score[0]+' - '+S.score[1];
+  $('mn').textContent=Math.floor(S.min)+"'";$('sc').textContent='\u2066'+S.score[0]+' - '+S.score[1]+'\u2069';
   tick(dt);draw();
 }
 /* initial placement */
