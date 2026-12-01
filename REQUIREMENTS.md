@@ -44,3 +44,20 @@ Analysis studio, press conferences, fans and tifo, family events, all leagues, e
 
 ## Delivery
 After each mode: web link (laptop and phone) and APK, tested before sending, with notes on what is untested. No purchases or paid tools. Web and APK pipeline: BUILT (APK contents verified by unzipping).
+
+## Additional details (every small point the owner asked for)
+- Language: Arabic UI, RTL, Egyptian dialect in text. Original commentary lines (no voice clones, no real commentator).
+- Modes: coach 1970-2050; men and women 2000-now; player career from 1990 (no retirement, health declines with age, club moves, joystick play); big PlayStation-like 3D player mode last. All in 3D. Each mode ships as web link + APK so he can try it on phone and laptop and decide. Status: NOT BUILT except the shared 3D match.
+- Players: real names for his own use from a Wikidata-only dataset (players-real.json, being built by another agent; not arrived yet) with estimated ratings (no licensed data). Used for 1970-2026 squads where available, generated otherwise. 2027-2050 are generated (season generator, BUILT). Every player in the world, unborn ones locked until birth: NOT BUILT. Rights note: real player and club names are for his own use. A public release needs a rights review, and ratings are estimates.
+- Each player plays only his own position (a GK is only a GK). Positions as letters (GK, CB, LB, RB, CDM, CM, CAM, LW, RW, ST) with clear Arabic names beside them.
+- Squad: 11 starters, bench, shirt cards with rating on the shirt. Lineup screen. CODED (menu squad not yet from the data pack).
+- Substitutions: only after a red card or an injury before the match, same position only. NOT BUILT.
+- Transfers: real windows, summer Jul-Aug and winter Jan, negotiations, buy/sell. Only the market UI is CODED, no window rules.
+- Medical: injuries, healing (paid instant heal in menu CODED), medical staff NOT BUILT.
+- News and newspapers; press conferences; fans and tifo; family events (e.g. a relative's death affecting a player); analysis studio: NOT BUILT.
+- Stadium and tickets with income, stadium upgrades; all-time ranking; awards: NOT BUILT.
+- Match: captain, referee with cards and penalties, coach suggestions during the match, joystick + buttons. Referee/cards CODED. Captain and suggestions NOT BUILT.
+- All leagues: 5 leagues in the pack; the rest NOT BUILT. Egyptian league is not in the free data (openfootball has none). Loader is tolerant of its absence.
+- Look: calm eye-friendly colors, nothing neon; Ronaldo-inspired mood without his image; graphics as close to real as possible but original (no real faces, logos or kits); low/medium/high quality switch for phones.
+- Allowed tools: openfootball (CC0), yuka (MIT, AI), three.js (MIT), Kenney CC0 UI/sound, CC0 crowd sounds. Not allowed: GPL projects, scraped Transfermarkt data, purchases, paid tools.
+- Delivery: after each mode send web link + APK, tested first, with an honest tested/untested list. No questions to him unless truly blocked.
