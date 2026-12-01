@@ -550,6 +550,17 @@ function hud(){
   $('sc').textContent=G.score[0]+' - '+G.score[1];
 }
 
+function aiActions(dt){
+  var o=ball.owner; if(!o||G.players[G.ctrl]===o||o.off)return;
+  o.aiT=(o.aiT===undefined?0.7+Math.random():o.aiT)-dt;
+  if(o.aiT>0)return;
+  o.aiT=0.9+Math.random()*1.2;
+  var sx=inp.x,sz=inp.z,sh=inp.shootHold; inp.x=0;inp.z=0;inp.shootHold=0.2;
+  var gd=Math.hypot(dirOf(o.team)*L/2-o.x,o.z);
+  if(!o.gk&&gd<26&&Math.random()<0.75)tryShoot(o);
+  else if(o.gk||Math.random()<0.6)tryPass(o);
+  inp.x=sx;inp.z=sz;inp.shootHold=sh;
+}
 function stepSim(dt){
   if(inp.shoot)inp.shootHold=Math.min(0.8,inp.shootHold+dt);
   if(G.mode==='play'){
@@ -563,6 +574,7 @@ function stepSim(dt){
       if(!inp.shoot&&inp.shootHold>0.02){tryShoot(cp);inp.shootHold=0}
     } else {inp.pass=false}
     G.players.forEach(function(p){if(!p.off)updatePlayer(p,dt)});
+    aiActions(dt);
     updateBall(dt);
     checkBounds();
   } else if(G.mode==='set'){
