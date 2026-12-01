@@ -550,14 +550,7 @@ function hud(){
   $('sc').textContent=G.score[0]+' - '+G.score[1];
 }
 
-/* ---------- loop ---------- */
-var last=0,acc=0;
-function loop(ts){
-  requestAnimationFrame(loop);
-  if(!last)last=ts;
-  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
-  if(G.paused||G.over){R.render(scene,cam);return}
-  readKeys();
+function stepSim(dt){
   if(inp.shoot)inp.shootHold=Math.min(0.8,inp.shootHold+dt);
   if(G.mode==='play'){
     G.t+=dt*30;
@@ -582,6 +575,16 @@ function loop(ts){
     if(pp.t<=0)resolvePen();
     updateBall(dt);
   }
+}
+/* ---------- loop ---------- */
+var last=0,acc=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(!last)last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+  if(G.paused||G.over){R.render(scene,cam);return}
+  readKeys();
+  var SP=+qs().speed||1; for(var k=0;k<SP&&!G.over;k++)stepSim(dt);
   inp.shootHold=inp.shoot?inp.shootHold:0;
   updateCamera(dt);
   hud();
