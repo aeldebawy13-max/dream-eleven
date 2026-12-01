@@ -368,7 +368,7 @@ function medView(){
 function newsView(){return '<h2>الأخبار والجرايد</h2><div class="news">'+C.news.slice(0,40).map(function(n){return '<div class="n"><b>'+esc(n.h)+'</b><div class="muted">'+esc(n.b)+'</div></div>'}).join('')+'</div>'}
 /* ---------- player search ---------- */
 var TQ={q:'',pos:'',lg:''},SDB=null,SLOAD=false,SR=[];
-function nrm(t){return String(t||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^a-z0-9\u0600-\u06ff ]+/g,' ').replace(/\s+/g,' ').trim()}
+function nrm(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^a-z0-9\u0600-\u06ff ]+/g,' ').replace(/\s+/g,' ').trim()}
 function posMap(p){return p==='CAM'?'CM':p==='DF'?'CB':p==='MF'?'CM':p==='FW'?'ST':p}
 function sval(r,age){return Math.max(20,Math.round(Math.pow(r-35,2)*1.2*(age<24?1.4:age>31?0.5:1)))}
 function buildSDB(v3){
