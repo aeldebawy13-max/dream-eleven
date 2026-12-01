@@ -345,7 +345,7 @@ function switchPlayer(){
 /* ---------- player update ---------- */
 function updatePlayer(p,dt){
   var dir=dirOf(p.team), b=ball, own=(b.owner&&b.owner.team===p.team);
-  var isCtrl=(G.players[G.ctrl]===p);
+  var isCtrl=(G.players[G.ctrl]===p)&&!qs().auto;
   var tx,tz,speedMul=1;
   if(isCtrl&&G.mode==='play'){
     var mag=Math.hypot(inp.x,inp.z);
@@ -551,7 +551,7 @@ function hud(){
 }
 
 function aiActions(dt){
-  var o=ball.owner; if(!o||G.players[G.ctrl]===o||o.off)return;
+  var o=ball.owner; if(!o||(G.players[G.ctrl]===o&&!qs().auto)||o.off)return;
   o.aiT=(o.aiT===undefined?0.7+Math.random():o.aiT)-dt;
   if(o.aiT>0)return;
   o.aiT=0.9+Math.random()*1.2;
