@@ -295,6 +295,19 @@ function clamp(v,a,b){return v<a?a:(v>b?b:v)}
 function dist(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
 var SX=1; /* screen-right maps to world -x for this camera side */
 function teamName(t){var c=t?G.away:G.home;return c?c.short_name:'فريق'}
+/* ---------- commentary audio (files optional; missing ones are skipped) ---------- */
+var VOX={kickoff:3,goal:6,save:4,near:3,redcard:3,foul:2,penalty:2,halftime:3,fullwin:2,fulldraw:2,fullloss:2},VOXON=localStorage.getItem('de-vox')!=='0',voxLast={},voxEl=null,voxBusy=0;
+function vox(ev){
+  if(!VOXON||!VOX[ev])return;
+  var now=Date.now();if(voxBusy>now&&ev!=='goal'&&ev!=='redcard')return;
+  var n=1+Math.floor(Math.random()*VOX[ev]);if(n===voxLast[ev])n=n%VOX[ev]+1;voxLast[ev]=n;
+  try{
+    if(voxEl){voxEl.pause()}
+    voxEl=new Audio('audio/'+ev+n+'.mp3');voxBusy=now+3500;
+    voxEl.onerror=function(){voxBusy=0};
+    var pr=voxEl.play();if(pr&&pr.catch)pr.catch(function(){voxBusy=0});
+  }catch(e){}
+}
 function say(txt,ms){var el=$('comm');el.textContent=txt;el.classList.add('on');clearTimeout(say._t);say._t=setTimeout(function(){el.classList.remove('on')},ms||2600)}
 
 /* ---------- possession ---------- */
@@ -462,7 +475,7 @@ function foul(tackler,victim){
   if(at){penalty(victim.team)}
   else {setPiece('freekick',victim.team,ball.x,ball.z)}
   if(n===1)say('كارت أصفر لـ'+tackler.name,2400);
-  else {say('كارت أحمر! '+tackler.name+' خارج الملعب',3000); tackler.off=true; tackler.mesh.visible=false}
+  else {say('كارت أحمر! '+tackler.name+' خارج الملعب',3000);vox('redcard'); tackler.off=true; tackler.mesh.visible=false}
 }
 
 /* ---------- set pieces & rules ---------- */
@@ -499,7 +512,7 @@ function resumeSet(){
 }
 function goal(team){
   G.score[team]++;
-  say('هدف لـ'+teamName(team)+'!',4000);
+  say('هدف لـ'+teamName(team)+'!',4000);vox('goal');
   setPiece('goal',team===0?1:0,0,0);
   setTimeout(function(){if(!G.over)setPiece('kickoff',team===0?1:0,0,0)},100);
 }
@@ -513,7 +526,7 @@ function penalty(team){
   var gk=G.players.filter(function(p){return p.team!==team&&p.gk})[0];
   if(taker){taker.x=ball.x-dirOf(team)*1.2;taker.z=0}
   if(gk){gk.x=dirOf(team)*(L/2-0.6);gk.z=0}
-  say('ضربة جزاء لـ'+teamName(team),3000);
+  say('ضربة جزاء لـ'+teamName(team),3000);vox('penalty');
   G.setpiece.taker=taker; G.setpiece.gk=gk;
 }
 function resolvePen(){
@@ -529,7 +542,7 @@ function resolvePen(){
     say('جووول!',2000);
   } else {
     ball.vx=dirOf(team)*22; ball.vz=(Math.random()-0.5)*8; ball.vy=3.6;
-    say('الحارس صدها!',2600);
+    say('الحارس صدها!',2600);vox('save');
   }
   G.mode='play'; G.setpiece=null; ball.x=dirOf(team)*(L/2-11); ball.z=0;
 }
@@ -636,7 +649,7 @@ function loop(ts){
 }
 function halfTime(){
   G.mode='set'; G.setpiece={type:'ht',team:1,x:0,z:0,t:2.6};
-  say('نهاية الشوط الأول',4000);
+  say('نهاية الشوط الأول',4000);vox('halftime');
   setTimeout(function(){
     G.players.forEach(function(p){p.x=p.base.x*0.5;p.z=p.base.z*0.5;p.vx=0;p.vz=0});
     ball.owner=null;ball.x=0;ball.z=0;ball.vx=0;ball.vz=0;
@@ -649,6 +662,7 @@ function finish(){
   G.over=true;
   var res={hg:G.score[0],ag:G.score[1],home:G.home?G.home.id:'',away:G.away?G.away.id:'',used:false,custom:!!G.custom,ts:Date.now()};
   try{localStorage.setItem('de-result',JSON.stringify(res))}catch(e){}
+  vox(G.score[0]>G.score[1]?'fullwin':G.score[0]<G.score[1]?'fullloss':'fulldraw');
   $('mh').textContent='نهاية الماتش';
   $('mp').textContent=teamName(0)+' '+G.score[0]+' - '+G.score[1]+' '+teamName(1);
   $('mb').textContent='رجوع للقائمة';
@@ -675,7 +689,7 @@ function startMatch(){
   if(k)giveBall(k);
   G.mode='play';
   $('load').style.display='none';
-  say('يلا بينا!',2500);
+  say('يلا بينا!',2500);vox('kickoff');
   requestAnimationFrame(loop);
 }
 function boot(){
