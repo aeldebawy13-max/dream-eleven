@@ -91,3 +91,13 @@ A "Legends" section for retired players and players no longer in the 96 clubs. T
 
 ## Correction 1 Dec 2026, 8:50 AM: job offers (replaces "rare offers")
 After every finished season, job offers come, based on what he achieved with the club that season and over his whole journey (results, promotion, titles, finishing position). Better results bring more and bigger offers; a bad season brings few or none. He is free to stay or move. NOT BUILT.
+
+## 8. New requirements (1 Dec, 9:00-9:10) and status
+- Arabic names everywhere: players via Wikidata Arabic label else approximate transliteration; clubs hand-written (96). BUILT (labels 1614 of 2734 so far).
+- Player card that fits a phone and closes (X, outside tap, back button). BUILT in Coach mode; back button untested on a real phone.
+- Season = 3 competitions: league, Egypt Cup (all 262 clubs knockout), League Cup (own group knockout). BUILT (rounds are not exactly 30 each: league 12-38 depending on group size, cups 5-9 rounds). Ahmed's "30 matches each" needs a decision.
+- Press/news with scorers, cards, referee for all matches; substitutions by tap; development section; academy; clean finances with 9-digit money format; negotiation; dressing room; player mode (national team, World Cup, contract/raise/leave decisions); stadium development; training styles and tactics; goal animation with scorer and minute; own name and photo field; league and team entry at Coach start for all leagues at tier 4; AI coach replaces him on promotion; treasury and awards; ticket price and fan complaints; full-season league statistics; end-of-season awards; contracts (start, end, renewal cost, why leave); pre-match opponent coach record and star player. NOT BUILT.
+- Photos from any public source for personal use, best face photo first, keep license/author where known. NOT BUILT.
+- Much bigger player database (tens of thousands, all leagues with published squad lists, loaded per league on demand). NOT BUILT (needs data tasks).
+- Commentary voices: 32 original Egyptian-Arabic lines written; audio files pending from main (tools speak). Player code BUILT (plays audio/<event><n>.mp3, skips missing files).
+- Calm colors only.
