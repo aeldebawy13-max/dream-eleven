@@ -228,7 +228,7 @@ function qs(){var o={};location.search.replace(/[?&]([^=&]+)=([^&]*)/g,function(
 var inp={x:0,z:0,sprint:false,sprintBtn:false,pass:false,shoot:false,shootHold:0,sw:false};
 var keys={};
 function bindInput(){
-  var stick=$('stick'),knob=$('knob'),active=false,pid=null,cx=0,cy=0,RAD=44;
+  var stick=$('stick'),knob=$('knob'),active=false,pid=null,cx=0,cy=0,RAD=56;
   function setKnob(dx,dy){knob.style.transform='translate('+dx+'px,'+dy+'px)'}
   function move(e){
     if(!active||e.pointerId!==pid)return;
@@ -236,7 +236,7 @@ function bindInput(){
     if(d>RAD){dx=dx/d*RAD;dy=dy/d*RAD}
     setKnob(dx,dy);
     inp.x=dx/RAD; inp.z=dy/RAD;
-    if(Math.hypot(inp.x,inp.z)<0.18){inp.x=0;inp.z=0}
+    var mg=Math.hypot(inp.x,inp.z);if(mg<0.1){inp.x=0;inp.z=0}else{var k2=(mg-0.1)/0.9/mg;inp.x*=k2;inp.z*=k2}
   }
   stick.addEventListener('pointerdown',function(e){
     active=true;pid=e.pointerId;try{stick.setPointerCapture(pid)}catch(err){}
@@ -282,6 +282,13 @@ function readKeys(){
   inp.sprint=!!(keys.ShiftLeft||keys.ShiftRight||inp.sprintBtn);
 }
 
+/* ---------- difficulty ---------- */
+var DIFFS={easy:{n:'سهل',spd:0.74,react:1.6,tackle:0.35,spread:2.2,shootEvery:1.9,foul:0.08,assist:0.3},
+           normal:{n:'عادي',spd:0.9,react:3.2,tackle:0.7,spread:1.2,shootEvery:1.3,foul:0.14,assist:0.6},
+           hard:{n:'صعب',spd:1.03,react:7,tackle:1,spread:0.8,shootEvery:1.0,foul:0.18,assist:1}};
+var DK=(qs().diff||localStorage.getItem('de-diff')||'easy'); if(!DIFFS[DK])DK='easy';
+var DF=DIFFS[DK];
+var LAG={x:0,z:0,vx:0,vz:0,owner:null,y:0.22};
 /* ---------- helpers ---------- */
 function dirOf(team){return team===0?1:-1}
 function clamp(v,a,b){return v<a?a:(v>b?b:v)}
@@ -330,7 +337,7 @@ function tryShoot(p){
   var gx=dirOf(p.team)*L/2, gz=clamp(p.z*0.35,-GOALW/2+0.6,GOALW/2-0.6);
   var dx=gx-p.x,dz=gz-p.z,d=Math.hypot(dx,dz)||1;
   var acc=0.55+(p.sh||60)/220;
-  var spread=(Math.random()-0.5)*(1.6-acc)*0.9;
+  var spread=(Math.random()-0.5)*(1.6-acc)*0.9*(p.team===G.userTeam?DF.assist:DF.spread);
   var hold=clamp(inp.shootHold,0,0.6);
   var power=clamp(19+d*0.34+hold*14,20,34);
   ball.owner=null; ball.cool=0.28;
@@ -353,7 +360,7 @@ function switchPlayer(){
 
 /* ---------- player update ---------- */
 function updatePlayer(p,dt){
-  var dir=dirOf(p.team), b=ball, own=(b.owner&&b.owner.team===p.team);
+  var dir=dirOf(p.team), b=(p.team!==G.userTeam?LAG:ball), own=(ball.owner&&ball.owner.team===p.team);
   var isCtrl=(G.players[G.ctrl]===p)&&!qs().auto;
   var tx,tz,speedMul=1;
   if(isCtrl&&G.mode==='play'){
@@ -387,7 +394,7 @@ function updatePlayer(p,dt){
   }
   tx=clamp(tx,-L/2+0.8,L/2-0.8); tz=clamp(tz,-W/2+0.8,W/2-0.8);
   var dx=tx-p.x,dz=tz-p.z,d=Math.hypot(dx,dz);
-  var maxv=p.spd*speedMul*(p.kickT>0?0.55:1)*(p===ball.owner?0.96:1);
+  var maxv=p.spd*speedMul*(p.team!==G.userTeam&&!(G.players[G.ctrl]===p)?DF.spd:1)*(p.kickT>0?0.55:1)*(p===ball.owner?0.96:1);
   var wantx=0,wantz=0;
   if(d>0.35){wantx=dx/d*maxv;wantz=dz/d*maxv}
   var acc=26;
@@ -441,8 +448,9 @@ function updateBall(dt){
     var o=ball.owner, t=nearestToBall(o.team===0?1:0);
     if(t&&!t.gk&&dist(t,o)<1.25&&t.kickT<=0&&(G.tkCool||0)<=0){G.tkCool=2.5;
       var win=(t.df+Math.random()*40)>(o.dr+o.ph*0.4+Math.random()*40);
+      if(t.team!==G.userTeam&&Math.random()>DF.tackle)win=false;
       if(win){giveBall(t);t.kickT=0.25;say(t.name+' بياخد الكورة',1500)}
-      else if(Math.random()<0.18){foul(t,o)}
+      else if(Math.random()<DF.foul){foul(t,o)}
     }
   }
 }
@@ -559,11 +567,23 @@ function hud(){
   $('sc').textContent=G.score[0]+' - '+G.score[1];
 }
 
+var swT=0;
+function autoSwitch(dt){
+  if(qs().auto)return;
+  swT-=dt;
+  var cur=G.players[G.ctrl];
+  if(ball.owner&&ball.owner.team===G.userTeam&&!ball.owner.gk&&ball.owner!==cur){G.ctrl=G.players.indexOf(ball.owner);return}
+  if(swT>0)return; swT=0.35;
+  if(ball.owner&&ball.owner.team===G.userTeam)return;
+  var best=-1,bd=1e9;
+  G.players.forEach(function(p,i){if(p.team!==G.userTeam||p.gk||p.off)return;var d=Math.hypot(p.x-ball.x,p.z-ball.z);if(d<bd){bd=d;best=i}});
+  if(best>=0&&best!==G.ctrl){var dc=Math.hypot(cur.x-ball.x,cur.z-ball.z);if(dc-bd>2.5)G.ctrl=best}
+}
 function aiActions(dt){
   var o=ball.owner; if(!o||(G.players[G.ctrl]===o&&!qs().auto)||o.off)return;
   o.aiT=(o.aiT===undefined?0.7+Math.random():o.aiT)-dt;
   if(o.aiT>0)return;
-  o.aiT=0.9+Math.random()*1.2;
+  o.aiT=(o.team===G.userTeam?0.9:DF.shootEvery)+Math.random()*1.2;
   var sx=inp.x,sz=inp.z,sh=inp.shootHold; inp.x=0;inp.z=0;inp.shootHold=0.2;
   var gd=Math.hypot(dirOf(o.team)*L/2-o.x,o.z);
   if(!o.gk&&gd<26&&Math.random()<0.75)tryShoot(o);
@@ -583,6 +603,9 @@ function stepSim(dt){
       if(!inp.shoot&&inp.shootHold>0.02){tryShoot(cp);inp.shootHold=0}
     } else {inp.pass=false}
     G.players.forEach(function(p){if(!p.off)updatePlayer(p,dt)});
+    LAG.x+=(ball.x-LAG.x)*Math.min(1,dt*DF.react); LAG.z+=(ball.z-LAG.z)*Math.min(1,dt*DF.react);
+    LAG.vx=ball.vx;LAG.vz=ball.vz;LAG.owner=ball.owner;
+    autoSwitch(dt);
     aiActions(dt);
     updateBall(dt);
     checkBounds();
@@ -656,6 +679,7 @@ function startMatch(){
 function boot(){
   buildStadium(); buildBall(); bindInput(); resize(); applyQ();
   $('bp').onclick=function(){G.paused=!G.paused;$('bp').textContent=G.paused?'كمّل':'إيقاف'};
+  $('bd').textContent='المستوى: '+DF.n;$('bd').onclick=function(){var ks=['easy','normal','hard'];var nk=ks[(ks.indexOf(DK)+1)%3];try{localStorage.setItem('de-diff',nk)}catch(e){}location.href=location.pathname+'?diff='+nk+location.search.replace(/[?&]diff=[^&]*/,'').replace(/^\?/,'&')};
   $('bq').onclick=function(){Q=(Q+1)%3;applyQ();say('الجودة: '+(Q===2?'عالية':Q===1?'متوسطة':'خفيفة'),1800)};
   $('mb').onclick=function(){$('msg').classList.remove('on');G.paused=false};
   loadData().then(startMatch).catch(function(e){
