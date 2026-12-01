@@ -297,11 +297,16 @@ var SX=1; /* screen-right maps to world -x for this camera side */
 function teamName(t){var c=t?G.away:G.home;return c?c.short_name:'فريق'}
 /* ---------- commentary audio (files optional; missing ones are skipped) ---------- */
 var VOX={kickoff:3,goal:6,save:4,near:3,redcard:3,foul:2,penalty:2,halftime:3,fullwin:2,fulldraw:2,fullloss:2},VOXON=localStorage.getItem('de-vox')!=='0',voxLast={},voxEl=null,voxBusy=0;
-var REAL={fullwin:['real2','real3'],fulldraw:['real2','real3'],fullloss:['real3'],goal:['real1']};
+var FRON=localStorage.getItem('de-friend')!=='0',FRD={real1:4.4,real2:4.7,real3:2.7,fr_play:1.9,fr_rodgoal:4.8,fr_hit:4.55,fr_matador:3.4},FRLAST='';
+var FRPOOL={goal:['real1','fr_hit','fr_matador'],fullwin:['real2','real3','fr_matador'],fulldraw:['real2','real3'],fullloss:['real3'],amb:['real1','real2','real3','fr_play','fr_hit','fr_matador']},ambT=12;
+function playFriend(nm){
+  if(!VOXON||!window.__realClips)return false;
+  try{if(voxEl)voxEl.pause();voxEl=new Audio('audio/'+nm+'.mp3');FRLAST=nm;voxBusy=Date.now()+(FRD[nm]||4)*1000+400;voxEl.onerror=function(){voxBusy=0};var pq=voxEl.play();if(pq&&pq.catch)pq.catch(function(){voxBusy=0});return true}catch(e){return false}
+}
+function friendPick(k){var l=FRPOOL[k].filter(function(x){return x!==FRLAST});if(!l.length)l=FRPOOL[k];return l[Math.floor(Math.random()*l.length)]}
 function vox(ev){
   if(!VOXON||!VOX[ev])return;
-  var rl=REAL[ev],useReal=rl&&window.__realClips&&Math.random()<(ev==='goal'?(G.half===2?0.25:0):0.4);
-  if(useReal){try{if(voxEl)voxEl.pause();var nm=rl[Math.floor(Math.random()*rl.length)];voxEl=new Audio('audio/'+nm+'.mp3');voxBusy=Date.now()+4500;voxEl.onerror=function(){voxBusy=0};var pq=voxEl.play();if(pq&&pq.catch)pq.catch(function(){voxBusy=0});return}catch(e){}}
+  if(FRON&&FRPOOL[ev]&&(ev!=='goal'||Math.random()<0.7)&&playFriend(friendPick(ev)))return;
   var now=Date.now();if(voxBusy>now&&ev!=='goal'&&ev!=='redcard')return;
   var n=1+Math.floor(Math.random()*VOX[ev]);if(n===voxLast[ev])n=n%VOX[ev]+1;voxLast[ev]=n;
   try{
@@ -524,7 +529,8 @@ function goal(team){
   G.score[team]++;
   var sc=(G.mode==='pen'&&G.setpiece&&G.setpiece.taker)||(ball.lastTouch&&ball.lastTouch.team===team?ball.lastTouch:null);
   say('هدف لـ'+teamName(team)+(sc?' - '+sc.name:'')+'!',4000);swell(0.55,5000);
-  if(sc&&SCN[sc.id]&&VOXON){
+  if(sc&&FRON&&/رودري|rodri/i.test(sc.name||'')&&playFriend('fr_rodgoal')){}
+  else if(sc&&SCN[sc.id]&&VOXON&&!(FRON&&Math.random()<0.5&&playFriend(friendPick('goal')))){
     try{if(voxEl)voxEl.pause();voxEl=new Audio('audio/scorer/'+SCN[sc.id]+'.mp3');voxBusy=Date.now()+4000;voxEl.onerror=function(){voxBusy=0;vox('goal')};var pz=voxEl.play();if(pz&&pz.catch)pz.catch(function(){vox('goal')})}catch(e){vox('goal')}
   }else vox('goal');
   setPiece('goal',team===0?1:0,0,0);
@@ -657,6 +663,7 @@ function loop(ts){
   var dt=Math.min(0.05,(ts-last)/1000); last=ts;
   if(G.paused||G.over){R.render(scene,cam);return}
   readKeys();
+  if(FRON&&VOXON&&G.score){ambT-=dt;if(ambT<=0){ambT=20+Math.random()*20;if(voxBusy<Date.now()&&!G.setpiece)playFriend(friendPick('amb'))}}
   var SP=+qs().speed||1; for(var k=0;k<SP&&!G.over;k++)stepSim(dt);
   inp.shootHold=inp.shoot?inp.shootHold:0;
   updateCamera(dt);
@@ -712,6 +719,7 @@ function boot(){
   buildStadium(); buildBall(); bindInput(); resize(); applyQ();
   $('bp').onclick=function(){G.paused=!G.paused;$('bp').textContent=G.paused?'كمّل':'إيقاف'};
   $('bd').textContent='المستوى: '+DF.n;$('bd').onclick=function(){var ks=['easy','normal','hard'];var nk=ks[(ks.indexOf(DK)+1)%3];try{localStorage.setItem('de-diff',nk)}catch(e){}location.href=location.pathname+'?diff='+nk+location.search.replace(/[?&]diff=[^&]*/,'').replace(/^\?/,'&')};
+  $('bf').textContent=FRON?'صوت الصاحب: شغال':'صوت الصاحب: مقفول';$('bf').onclick=function(){FRON=!FRON;try{localStorage.setItem('de-friend',FRON?'1':'0')}catch(e){}$('bf').textContent=FRON?'صوت الصاحب: شغال':'صوت الصاحب: مقفول'};
   $('bv').textContent=VOXON?'صوت: شغال':'صوت: مقفول';$('bv').onclick=function(){VOXON=!VOXON;try{localStorage.setItem('de-vox',VOXON?'1':'0')}catch(e){}$('bv').textContent=VOXON?'صوت: شغال':'صوت: مقفول';if(!VOXON&&CR){CR.pause();CR=null}if(VOXON)crowdStart()};
   $('bq').onclick=function(){Q=(Q+1)%3;applyQ();say('الجودة: '+(Q===2?'عالية':Q===1?'متوسطة':'خفيفة'),1800)};
   $('mb').onclick=function(){$('msg').classList.remove('on');G.paused=false};
