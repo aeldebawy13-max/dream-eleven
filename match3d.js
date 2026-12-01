@@ -209,7 +209,7 @@ var DATA={leagues:[],clubs:[],fixtures:[],players:[]};
 function loadData(){
   return Promise.all(['leagues','clubs','fixtures','players'].map(function(n){
     return fetch('data/'+n+'.json').then(function(r){return r.json()});
-  })).then(function(a){DATA.leagues=a[0];DATA.clubs=a[1];DATA.fixtures=a[2];DATA.players=a[3];});
+  })).then(function(a){DATA.leagues=a[0];DATA.clubs=a[1];DATA.fixtures=a[2];DATA.players=a[3];var y=+qs().season;if(y>2026&&y<=2050&&window.SeasonGenerator){DATA.players=window.SeasonGenerator.generateSeason(DATA.players,y,qs().seed||'de');}});
 }
 function clubById(id){var c=DATA.clubs.filter(function(x){return x.id===id});return c[0]}
 function squadOf(id){return DATA.players.filter(function(p){return p.club_id===id})}
