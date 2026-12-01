@@ -682,7 +682,7 @@ document.addEventListener('click',function(e){
   else if(a==='donate'){var d=+k;if(C.sav>=d){C.sav-=d;C.budget+=d;msg('board','شكر من الإدارة','تبرعك بـ'+d+' ألف وصل لخزنة النادي.');save();render()}}
 });
 
-function render(){
+function render(){ensure();
   nav();$('main').innerHTML=view();
   if(!C)fillClubs();
   if(C&&tab==='transfers')runSearch();
