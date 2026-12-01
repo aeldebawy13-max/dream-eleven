@@ -1,4 +1,4 @@
-/* Dream Eleven - 3D match engine (three.js r149, MIT). Original art, no real assets. */
+/* Medan Ahlam (ميدان الأحلام) - 3D match engine (three.js r149, MIT). Original art, no real assets. */
 (function(){
 'use strict';
 var T=window.THREE;
