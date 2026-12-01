@@ -6,12 +6,32 @@
 :root{--bg:#13231e;--p:#1b322a;--p2:#223d33;--ink:#eaf3ec;--ink2:#a9c4b5;--acc:#d1b685;--g:#8fc4aa;--red:#d49a9a}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',system-ui,sans-serif;overflow:hidden}
-#app{display:flex;height:100%;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-nav{width:25%;max-width:210px;min-width:130px;background:var(--p);display:flex;flex-direction:column;padding:8px;gap:6px;overflow-y:auto}
-.brand{font-weight:800;font-size:17px;color:var(--acc);padding:4px 6px}
-nav button{display:flex;align-items:center;gap:8px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 14px inherit;padding:10px;text-align:right;cursor:pointer}
-nav button.on{background:var(--p2);box-shadow:inset 3px 0 0 var(--acc)}
-nav .ic{font-size:17px}
+#app{display:flex;flex-direction:column;height:100%;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#top{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--p);border-bottom:1px solid rgba(255,255,255,.07)}
+#top .av{width:36px;height:36px;border-radius:50%;background:var(--acc);color:#10231d;font-weight:800;display:flex;align-items:center;justify-content:center}
+#top .who{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1}#top .who b{font-size:13px}#top .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#top .lv{background:var(--p2);border-radius:10px;padding:3px 8px;font-size:11px;font-weight:800;min-width:74px}#top .lv i{display:block;height:5px;background:rgba(0,0,0,.3);border-radius:3px;margin-top:3px;overflow:hidden}#top .lv u{display:block;height:100%;background:var(--acc)}
+#top .tr{background:var(--p2);border-radius:10px;padding:5px 9px;font-size:12px;font-weight:800;color:var(--g);white-space:nowrap}
+#top .bell{position:relative;border:0;background:var(--p2);color:var(--ink);border-radius:10px;padding:6px 9px;font-size:15px;cursor:pointer}#top .bell em{position:absolute;top:-5px;left:-5px;background:#c47a7a;color:#fff;border-radius:9px;font:700 10px inherit;padding:1px 5px}
+nav{order:3;display:flex;flex-direction:row;background:var(--p);padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:2px;border-top:1px solid rgba(255,255,255,.07)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;border-radius:10px;background:transparent;color:var(--ink2);font:700 11px inherit;padding:5px 2px;cursor:pointer}
+nav button.on{color:var(--acc);background:var(--p2)}
+nav .ic{font-size:18px}
+.btn.on{background:linear-gradient(140deg,#d1b685,#b99d6c);color:#10231d}
+.hero{background:linear-gradient(140deg,#24443a,#1b322a)}
+.warn{border:1px solid var(--acc)}
+.vs{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0;font-weight:800}.vs b{color:var(--acc);font-size:12px}
+.chip{background:var(--p2);border-radius:9px;padding:3px 9px;font-size:12px;font-weight:700}
+.msg{padding:6px 8px;border-right:3px solid transparent;margin-top:6px}.msg.un{border-right-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.gc{position:relative;display:flex;align-items:center;gap:10px;text-align:right;border:1px solid rgba(255,255,255,.08);background:var(--p);color:var(--ink);border-radius:14px;padding:12px;font:inherit;cursor:pointer}
+.gc .gi{font-size:22px;background:var(--p2);border-radius:12px;padding:8px}.gc b{display:block;font-size:14px}.gc small{color:var(--ink2);font-size:11px}
+.bd{position:absolute;top:8px;left:8px;background:#c47a7a;border-radius:9px;font:700 11px inherit;padding:1px 7px;font-style:normal}
+.it.me{background:rgba(209,182,133,.15);border-radius:8px}
+.pc{width:42px;height:42px;border-radius:50%;background:#1b322a;border:2px solid #eaf3ec;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;position:relative}
+.pc b{font-size:14px}.pc small{font-size:8px;color:var(--ink2)}.pc em{position:absolute;top:-6px;right:-6px;background:var(--acc);color:#10231d;border-radius:50%;width:15px;height:15px;font:800 9px/15px inherit;font-style:normal;text-align:center}
+.pc.empty{border-style:dashed;font-size:10px;color:var(--ink2)}
+.slot{cursor:pointer}.slot s{display:block;text-decoration:none;font-size:9px;color:var(--g)}.slot s.mid{color:#d8c36a}.slot s.lo{color:var(--red)}
 main{flex:1;overflow-y:auto;padding:12px 16px}
 h2{margin:0 0 10px;font-size:19px}
 .card{background:var(--p);border-radius:14px;padding:12px;margin-bottom:10px}
@@ -19,7 +39,7 @@ h2{margin:0 0 10px;font-size:19px}
 .btn{border:0;border-radius:12px;background:linear-gradient(140deg,#8fc4aa,#5a9b84);color:#10231d;font:800 15px inherit;padding:11px 22px;cursor:pointer}
 .btn.s{background:var(--p2);color:var(--ink);padding:7px 12px;font-size:12px}
 .muted{color:var(--ink2);font-size:12px}
-.pitch{position:relative;background:linear-gradient(#3f7c58,#4a8d63);border-radius:14px;height:min(70vh,330px);border:2px solid rgba(255,255,255,.35)}
+.pitch{position:relative;background:linear-gradient(#3f7c58,#4a8d63);border-radius:14px;height:min(62vh,430px);border:2px solid rgba(255,255,255,.35)}
 .slot{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:10px;font-weight:700;width:56px}
 .slot svg{display:block;margin:0 auto}
 .slot i{font-style:normal;display:block;background:rgba(10,24,20,.6);border-radius:6px;padding:0 3px;margin-top:1px}
@@ -38,5 +58,5 @@ input,select,textarea{background:var(--p2);color:var(--ink);border:1px solid rgb
 .b{display:flex;align-items:center;gap:6px;font-size:12px}.b span{width:52px}.b i{flex:1;height:7px;background:var(--p2);border-radius:4px;overflow:hidden}.b u{display:block;height:100%;background:var(--g)}.b em{font-style:normal;width:22px;color:var(--g);font-weight:800}
 @media (max-height:420px){.bars{grid-template-columns:1fr 1fr 1fr}}
 </style></head><body>
-<div id="app"><nav id="nav"></nav><main id="main">جاري التحميل...</main></div>
-<script src="arabic.js?v=1"></script><script src="coach.js?v=6"></script></body></html>
+<div id="app"><header id="top"></header><main id="main">جاري التحميل...</main><nav id="nav"></nav></div>
+<script src="arabic.js?v=1"></script><script src="coach.js?v=7"></script></body></html>
