@@ -312,6 +312,7 @@ function vox(ev){
   }catch(e){}
 }
 fetch('audio/real1.mp3',{method:'HEAD'}).then(function(r){window.__realClips=r.ok}).catch(function(){});
+var SCN={};fetch('data/scorer-map.json').then(function(r){return r.ok?r.json():{}}).then(function(j){SCN=j||{}}).catch(function(){});
 var CR=null,crBase=0.16,crTgt=0.16,crVol=0.16;
 function crowdStart(){if(!VOXON||CR)return;try{CR=new Audio('audio/crowd.ogg');CR.loop=true;CR.volume=crVol;var p=CR.play();if(p&&p.catch)p.catch(function(){CR=null})}catch(e){CR=null}}
 function swell(v,ms){crTgt=v;clearTimeout(swell._t);swell._t=setTimeout(function(){crTgt=crBase},ms)}
@@ -521,7 +522,11 @@ function resumeSet(){
 }
 function goal(team){
   G.score[team]++;
-  say('هدف لـ'+teamName(team)+'!',4000);vox('goal');swell(0.55,5000);
+  var sc=(G.mode==='pen'&&G.setpiece&&G.setpiece.taker)||(ball.lastTouch&&ball.lastTouch.team===team?ball.lastTouch:null);
+  say('هدف لـ'+teamName(team)+(sc?' - '+sc.name:'')+'!',4000);swell(0.55,5000);
+  if(sc&&SCN[sc.id]&&VOXON){
+    try{if(voxEl)voxEl.pause();voxEl=new Audio('audio/scorer/'+SCN[sc.id]+'.mp3');voxBusy=Date.now()+4000;voxEl.onerror=function(){voxBusy=0;vox('goal')};var pz=voxEl.play();if(pz&&pz.catch)pz.catch(function(){vox('goal')})}catch(e){vox('goal')}
+  }else vox('goal');
   setPiece('goal',team===0?1:0,0,0);
   setTimeout(function(){if(!G.over)setPiece('kickoff',team===0?1:0,0,0)},100);
 }
