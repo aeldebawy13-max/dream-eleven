@@ -4,6 +4,7 @@
 var $=function(id){return document.getElementById(id)};
 var KEY='de-coach',CODES='de-codes';
 var DATA={clubs:[],real:[]},C=null,tab='home',byId={},realBy={};
+var NAT={EGY:'مصر',MAR:'المغرب',ALG:'الجزائر',TUN:'تونس',NGA:'نيجيريا',GHA:'غانا',SEN:'السنغال',CIV:'كوت ديفوار',CMR:'الكاميرون',SDN:'السودان',LBY:'ليبيا'};
 var TIERN=['','الدوري الممتاز','الدرجة الثانية أ','الدرجة الثانية ب','الدرجة الثالثة'];
 var TMEAN=[0,66,58,52,46];
 var PLAN=['GK','GK','GK','LB','LB','RB','RB','CB','CB','CB','CB','CDM','CDM','CM','CM','CM','CM','LW','LW','RW','RW','ST','ST','ST'];
@@ -15,7 +16,7 @@ function hs(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h
 function gauss(r){return (r()+r()+r()+r()-2)*1.7}
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function pick(r,a){return a[Math.floor(r()*a.length)]}
-function cname(c){return c.name_ar||c.name}
+function cname(c){return c.name_ar||AR.tr(c.name)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}}
 function load(){try{C=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){C=null}}
 var PID=0;
@@ -23,7 +24,7 @@ function mkPl(r,pos,s,age,gen){
   var rt=clamp(Math.round(s+gauss(r)*4+(pos==='GK'?-1:0)),30,92);
   age=age||(18+Math.floor(r()*17));
   var v=Math.max(20,Math.round(Math.pow(rt-35,2)*1.2*(age<24?1.4:age>31?0.5:1)));
-  return {id:'c'+Date.now().toString(36)+(PID++),n:pick(r,FIRST)+' '+pick(r,FAM),pos:pos,r:rt,age:age,inj:0,v:v,gen:gen===undefined?1:gen};
+  return {id:'c'+Date.now().toString(36)+(PID++),n:pick(r,FIRST)+' '+pick(r,FAM),pos:pos,r:rt,age:age,inj:0,v:v,gen:gen===undefined?1:gen,no:1+Math.floor(r()*30),nat:'مصر',sk:Math.floor(r()*5),hr:Math.floor(r()*5)};
 }
 function genSquad(r,s){return PLAN.map(function(p){return mkPl(r,p,s)})}
 var DFC=['CB','LB','CB','RB','CB','LB','RB'],MFC=['CM','CDM','CM','CM','CDM'],FWC=['ST','LW','RW','ST','LW','RW'];
@@ -34,7 +35,7 @@ function realSquad(id,s,r){
   L.forEach(function(p){
     var pos=p.position==='GK'?'GK':p.position==='DF'?DFC[cnt.DF++%DFC.length]:p.position==='MF'?MFC[cnt.MF++%MFC.length]:FWC[cnt.FW++%FWC.length];
     var age=p.birth_date?clamp(2026-(+p.birth_date.slice(0,4)),16,42):18+Math.floor(r()*17);
-    var q=mkPl(r,pos,s,age,0);q.n=p.name_ar||p.name;q.id='e'+hs(id+p.name);out.push(q);
+    var q=mkPl(r,pos,s,age,0);q.n=p.name_ar||AR.tr(p.name);q.id='e'+hs(id+p.name);if(+p.shirt_number)q.no=+p.shirt_number;q.nat=NAT[p.nationality]||'مصر';out.push(q);
   });
   /* top up missing positions with generated players (labeled generated) */
   var need={};PLAN.forEach(function(p){need[p]=(need[p]||0)+1});
@@ -254,7 +255,7 @@ function startView(){
   var gk=Object.keys(gs).sort(function(a,b){return parseInt(a.replace(/\D/g,''))-parseInt(b.replace(/\D/g,''))});
   var h='<h2>ابدأ مسيرتك كمدرب</h2><div class="card"><div class="muted">هتبدأ مدرب في الدرجة الرابعة المصرية (آخر مستوى في الهرم اللي عندنا) وتطلع لفوق. الأندية والأسماء حقيقية، ولاعبين الدرجة الرابعة مولّدين ومكتوب عليهم كده.</div>';
   h+='<div class="row" style="margin-top:10px"><label>السنة <input id="sy" type="number" min="1970" max="2050" value="2026" style="width:90px"></label>';
-  h+='<label>المجموعة <select id="sg">'+gk.map(function(g){return '<option>'+esc(g)+'</option>'}).join('')+'</select></label>';
+  h+='<label>المجموعة <select id="sg">'+gk.map(function(g){return '<option value="'+esc(g)+'">'+esc(AR.group(g))+'</option>'}).join('')+'</select></label>';
   h+='<label>النادي <select id="sc"></select></label></div>';
   h+='<div class="row" style="margin-top:12px"><button class="btn" data-act="start">ابدأ</button><button class="btn s" data-act="rand">نادي عشوائي</button></div></div>';
   h+='<div class="muted">السنوات قبل 2026 وبعدها: الأندية الحالية بتتولّد لها فرق جديدة (مفيش قوائم حقيقية قبل 2026 لسه).</div>';
@@ -273,7 +274,7 @@ function startCareer(club){
   setupSeason();save();
 }
 function homeView(){
-  var d=C.div[C.club],c=byId[C.club],h='<h2>'+esc(cname(c))+' <span class="muted">'+TIERN[d.t]+(d.g?' - '+esc(d.g):'')+' - موسم '+C.year+'</span></h2>';
+  var d=C.div[C.club],c=byId[C.club],h='<h2>'+esc(cname(c))+' <span class="muted">'+TIERN[d.t]+(d.g?' - '+esc(AR.group(d.g)):'')+' - موسم '+C.year+'</span></h2>';
   h+='<div class="row"><div class="card">الرصيد: <b>'+C.budget+'</b> ألف</div><div class="card">الجولة: <b>'+Math.min(C.week+1,C.R)+'</b> / '+C.R+'</div><div class="card">قوة التشكيلة: <b>'+Math.round(avgXI(xiOf()))+'</b></div></div>';
   if(C.phase==='offers')return h+offersView();
   var fx=nextFixture(),t=sortTable(C.G[C.ukey]),pos=t.indexOf(C.club)+1;
@@ -297,7 +298,7 @@ function offersView(){
   return h;
 }
 function tableView(){
-  var h='<h2>الجدول</h2><div class="row"><select id="tk">'+Object.keys(C.G).sort().map(function(k){var ii=k.split('|');return '<option value="'+k+'"'+((C.tk||C.ukey)===k?' selected':'')+'>'+TIERN[+ii[0]]+(ii[1]?' - '+esc(ii[1]):'')+'</option>'}).join('')+'</select></div>';
+  var h='<h2>الجدول</h2><div class="row"><select id="tk">'+Object.keys(C.G).sort().map(function(k){var ii=k.split('|');return '<option value="'+k+'"'+((C.tk||C.ukey)===k?' selected':'')+'>'+TIERN[+ii[0]]+(ii[1]?' - '+esc(AR.group(ii[1])):'')+'</option>'}).join('')+'</select></div>';
   var k=C.tk||C.ukey,t=sortTable(C.G[k]);
   h+='<div class="card list"><div class="it muted"><span class="pos">#</span><span style="flex:1">النادي</span><span>لعب</span><span>+/-</span><b>نقط</b></div>';
   t.forEach(function(id,i){var r=C.tbl[id];h+='<div class="it" style="'+(id===C.club?'background:rgba(209,182,133,.12)':'')+'"><span class="pos">'+(i+1)+'</span><span style="flex:1">'+esc(cname(byId[id]))+'</span><span>'+r.p+'</span><span>'+(r.gf-r.ga)+'</span><b>'+r.pts+'</b></div>'});
@@ -336,6 +337,26 @@ function codesView(){
   return '<h2>أكواد الهدايا</h2><div class="card"><div class="muted">اكتب الكود واضغط استخدم، والمبلغ بيتضاف على رصيد ناديك.</div><div class="row" style="margin-top:8px"><input id="cin" placeholder="الكود" style="flex:1"><button class="btn s" data-act="redeem">استخدم</button></div><div id="cmsg" class="muted"></div></div>'+
   '<div class="card"><b>جدول الأكواد (JSON قابل للتعديل)</b><div class="muted">كل سطر: code = الكود، amount = المبلغ بالألف، once = true لو يستخدم مرة واحدة. بيتخزن على الجهاز.</div><textarea id="ctx" rows="10" style="width:100%;direction:ltr;margin-top:6px">'+esc(JSON.stringify(t,null,1))+'</textarea><div class="row" style="margin-top:8px"><button class="btn s" data-act="csave">احفظ الجدول</button><span id="cs" class="muted"></span></div></div>';
 }
+
+/* ---------- player card ---------- */
+var POSN={GK:'حارس مرمى',LB:'ظهير أيسر',RB:'ظهير أيمن',CB:'قلب دفاع',CDM:'وسط مدافع',CM:'وسط',LW:'جناح أيسر',RW:'جناح أيمن',ST:'مهاجم'};
+var SKIN=['#f1c9a5','#e0ac82','#c68c5f','#a8704a','#7a4e32'],HAIR=['#1b1410','#3a2a1c','#5a4028','#12100e','#6b5a3a'];
+function face(p){
+  var sk=SKIN[p.sk||0],hr=HAIR[p.hr||0];
+  return '<svg width="84" height="84" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#223d33"/><path d="M14 80 C16 58 64 58 66 80Z" fill="#4f7f9a"/><rect x="34" y="46" width="12" height="12" rx="4" fill="'+sk+'"/><ellipse cx="40" cy="34" rx="14" ry="17" fill="'+sk+'"/><path d="M25 32 C25 16 55 16 55 32 C50 24 30 24 25 32Z" fill="'+hr+'"/><circle cx="34" cy="36" r="1.6" fill="#1b1410"/><circle cx="46" cy="36" r="1.6" fill="#1b1410"/><path d="M35 44 Q40 47 45 44" stroke="#7a4e32" stroke-width="1.5" fill="none"/></svg>';
+}
+function findPl(id){var a=C.sq.concat(C.market||[]);for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function cardOpen(p){
+  var m=toMatchPlayer(p,0,'x'),at=[['السرعة',m.pace],['التسديد',m.shooting],['التمرير',m.passing],['المراوغة',m.dribbling],['الدفاع',m.defending],['القوة',m.physical]];
+  var h='<div class="sheet"><button class="x" data-act="cclose" aria-label="إغلاق">✕</button><div class="ch">'+face(p)+'<div><b style="font-size:17px">'+esc(p.n)+'</b><div class="muted">'+(POSN[p.pos]||p.pos)+' - '+esc(p.nat||'مصر')+'</div><div class="muted">رقم القميص '+(p.no||'-')+' - '+p.age+' سنة</div></div><div class="big">'+p.r+'</div></div>';
+  h+='<div class="bars">'+at.map(function(a){return '<div class="b"><span>'+a[0]+'</span><i><u style="width:'+a[1]+'%"></u></i><em>'+a[1]+'</em></div>'}).join('')+'</div>';
+  h+='<div class="muted" style="margin-top:6px">القيمة: '+p.v+' ألف'+(p.inj?' - مصاب '+p.inj+' جولات':'')+'</div><div class="muted">'+(p.gen?'لاعب مولّد (مش حقيقي). الشكل والأرقام تقديرية.':'اسم حقيقي. الأرقام والشكل تقديرية.')+'</div></div>';
+  var bd=document.createElement('div');bd.className='modal';bd.id='modal';bd.innerHTML=h;bd.onclick=function(e){if(e.target===bd)cardClose(true)};
+  document.body.appendChild(bd);
+  try{history.pushState({card:1},'')}catch(e){}
+}
+function cardClose(back){var m=$('modal');if(m)m.remove();if(back&&history.state&&history.state.card)try{history.back()}catch(e){}}
+window.addEventListener('popstate',function(){cardClose(false)});
 function view(){
   if(!C)return startView();
   switch(tab){case 'home':return homeView();case 'lineup':return lineupView();case 'medical':return medView();case 'news':return newsView();case 'transfers':return trView();case 'table':return tableView();case 'career':return careerView();case 'codes':return codesView()}
@@ -352,7 +373,9 @@ document.addEventListener('change',function(e){
   if(t.dataset&&t.dataset.slot!==undefined&&C){var x=xiOf().map(function(p){return p&&p.id});x[+t.dataset.slot]=t.value;C.xi=x;save();render()}
 });
 document.addEventListener('click',function(e){
+  var cd=e.target.closest('[data-card]');if(cd){var pp=findPl(cd.dataset.card);if(pp)cardOpen(pp);return}
   var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,i=+b.dataset.i;
+  if(a==='cclose'){cardClose(true);return}
   if(a==='start'){startCareer($('sc').value);tab='home';render()}
   else if(a==='rand'){var l=DATA.clubs.filter(function(c){return c.tier===4});startCareer(l[Math.floor(Math.random()*l.length)].id);tab='home';render()}
   else if(a==='play')playMatch();
@@ -371,7 +394,7 @@ document.addEventListener('click',function(e){
   else if(a==='csave'){try{var v=JSON.parse($('ctx').value);if(!Array.isArray(v))throw 0;localStorage.setItem(CODES,JSON.stringify(v));$('cs').textContent='اتحفظ ('+v.length+' كود)'}catch(er){$('cs').textContent='JSON غلط، راجع الشكل.'}}
 });
 function boot(){
-  Promise.all([fetch('data/egypt-clubs.json').then(function(r){return r.json()}),fetch('data/egypt-players-real.json').then(function(r){return r.json()})]).then(function(a){
+  Promise.all([fetch('data/egypt-clubs.json').then(function(r){return r.json()}),fetch('data/egypt-players-real.json').then(function(r){return r.json()}),AR.load()]).then(function(a){
     DATA.clubs=a[0];DATA.real=a[1];
     DATA.clubs.forEach(function(c){byId[c.id]=c});
     DATA.real.forEach(function(p){(realBy[p.club_id]=realBy[p.club_id]||[]).push(p)});
