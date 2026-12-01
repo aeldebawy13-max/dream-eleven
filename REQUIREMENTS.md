@@ -1,4 +1,4 @@
-# Dream Eleven - Requirements and status
+# Medan Ahlam (ميدان الأحلام) - Requirements and status
 
 Source: the owner's requests, as relayed on 1 Dec 2026. Status: BUILT = coded and browser-tested. CODED = written, not tested enough. NOT BUILT = not started. UNTESTED = no real-device test.
 
