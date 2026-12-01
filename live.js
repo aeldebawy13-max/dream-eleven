@@ -234,7 +234,7 @@ function vox(k,force){
   var n=1+Math.floor(R()*VOX[k]);playFile(k+n,3.2);
 }
 function crowd(){if(!SND||CR)return;try{CR=new Audio('audio/crowd.ogg');CR.loop=true;CR.volume=.14;var p=CR.play();if(p&&p.catch)p.catch(function(){CR=null})}catch(e){CR=null}}
-function btn(){$('bSnd').textContent=SND?'صوت: شغال':'صوت: مقفول';$('bFr').textContent=FRON?'صوت الصاحب: شغال':'صوت الصاحب: مقفول';$('bFr').classList.toggle('on',FRON)}
+function btn(){$('bSnd').textContent=SND?'🔊':'🔇';$('bFr').textContent=FRON?'🎙️ صاحب':'🎙️ ×';$('bFr').classList.toggle('on',FRON)}
 $('bSnd').onclick=function(){SND=!SND;try{localStorage.setItem('de-vox',SND?'1':'0')}catch(e){}if(!SND){if(CR){CR.pause();CR=null}if(vEl)vEl.pause()}else crowd();btn()};
 $('bFr').onclick=function(){FRON=!FRON;try{localStorage.setItem('de-friend',FRON?'1':'0')}catch(e){}btn()};
 btn();
