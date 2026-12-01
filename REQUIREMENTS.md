@@ -61,3 +61,9 @@ After each mode: web link (laptop and phone) and APK, tested before sending, wit
 - Look: calm eye-friendly colors, nothing neon; Ronaldo-inspired mood without his image; graphics as close to real as possible but original (no real faces, logos or kits); low/medium/high quality switch for phones.
 - Allowed tools: openfootball (CC0), yuka (MIT, AI), three.js (MIT), Kenney CC0 UI/sound, CC0 crowd sounds. Not allowed: GPL projects, scraped Transfermarkt data, purchases, paid tools.
 - Delivery: after each mode send web link + APK, tested first, with an honest tested/untested list. No questions to him unless truly blocked.
+
+## Added 1 Dec 2026, 7:50 AM
+- Player versions: each real player has several versions, one per season or club (source: Wikidata P54 club, start, end). Tapping a player shows a list: year, club, rating, price. Ratings per version are estimated and flagged. Prices are in-game values from rating, age and club level (no real market data). Versions with thin data are marked. NOT BUILT.
+- Players differ from each other: match behaviour follows each player's own attributes (pace, shooting, passing, dribbling, defending, physical) and position role. Versions of the same player differ too. PARTLY BUILT: speed, shot accuracy and power, pass power, tackle and dribble duels already read the attributes. Role-based behaviour and traits NOT BUILT.
+- Real-name squads: data/players-real.json (Wikidata only, estimated ratings, 24 per club, 96 clubs) is now the default squad source in the match. The fictional pack is a fallback (?pack=fictional). Wikidata lags transfers, so squads are plausible, not certified current rosters. A corrected players-real-v2.json (current clubs) is expected and will replace it. BUILT and browser-tested (names load, no errors).
+- Match test hooks: ?speed=N (faster sim), ?auto=1 (AI plays both teams), used for testing only.
