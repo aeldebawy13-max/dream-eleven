@@ -70,3 +70,6 @@ After each mode: web link (laptop and phone) and APK, tested before sending, wit
 
 ## Clarification 1 Dec 2026, 7:54 AM: player versions
 One version per season for every year of a player's career up to retirement. Each version has that year's club (Wikidata P54 start/end dates), estimated rating, and its own in-game price (from rating, age, club level; no real market data). Years with thin Wikidata data are flagged. Tapping a player lists all his season versions. Replaces the earlier "per season or club" wording. NOT BUILT. Data need: career history per player (club + years) from Wikidata, to be fetched by the data task. Until then the game only has the current season per player.
+
+## Decision 1 Dec 2026, 7:55 AM: invented career stints
+Missing career data may be filled with invented stints. Each stint carries source: "wikidata" or "invented". The versions screen shows an "invented" label (Arabic: "مُختلَق") on every invented stint and its season versions. Wikidata-sourced stints show no label. NOT BUILT.
