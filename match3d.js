@@ -647,22 +647,23 @@ function halfTime(){
 }
 function finish(){
   G.over=true;
-  var res={hg:G.score[0],ag:G.score[1],home:G.home?G.home.id:'',away:G.away?G.away.id:'',used:false,ts:Date.now()};
+  var res={hg:G.score[0],ag:G.score[1],home:G.home?G.home.id:'',away:G.away?G.away.id:'',used:false,custom:!!G.custom,ts:Date.now()};
   try{localStorage.setItem('de-result',JSON.stringify(res))}catch(e){}
   $('mh').textContent='نهاية الماتش';
   $('mp').textContent=teamName(0)+' '+G.score[0]+' - '+G.score[1]+' '+teamName(1);
   $('mb').textContent='رجوع للقائمة';
-  $('mb').onclick=function(){location.href='index.html'};
+  $('mb').onclick=function(){location.href=G.back||'index.html'};
   $('msg').classList.add('on');
 }
 
 /* ---------- boot ---------- */
 function startMatch(){
   var q=qs();
-  var home=clubById(q.home)||DATA.clubs.filter(function(c){return c.league_id==='eng.1'})[0]||DATA.clubs[0];
-  var away=clubById(q.away)||DATA.clubs.filter(function(c){return c.id!==home.id})[0];
-  G.home=home; G.away=away;
-  var hx=pickXI(squadOf(home.id)), ax=pickXI(squadOf(away.id));
+  var cu=null;if(q.custom){try{cu=JSON.parse(localStorage.getItem('de-custom')||'null')}catch(e){}}
+  var home=cu?cu.home:(clubById(q.home)||DATA.clubs.filter(function(c){return c.league_id==='eng.1'})[0]||DATA.clubs[0]);
+  var away=cu?cu.away:(clubById(q.away)||DATA.clubs.filter(function(c){return c.id!==home.id})[0]);
+  G.home=home; G.away=away; G.custom=!!cu; G.back=cu&&cu.back;
+  var hx=pickXI(cu?cu.home.players:squadOf(home.id)), ax=pickXI(cu?cu.away.players:squadOf(away.id));
   var kA=kitMaterials(0x4f7f9a,0x1d2b33), kB=kitMaterials(0xb46a5c,0x2a1e1e);
   G.players=[];
   hx.forEach(function(p,i){var pl=mkPlayer(p,0,i);pl.mesh=makePlayerMesh(kA);scene.add(pl.mesh);G.players.push(pl)});
