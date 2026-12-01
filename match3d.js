@@ -308,6 +308,11 @@ function vox(ev){
     var pr=voxEl.play();if(pr&&pr.catch)pr.catch(function(){voxBusy=0});
   }catch(e){}
 }
+var CR=null,crBase=0.16,crTgt=0.16,crVol=0.16;
+function crowdStart(){if(!VOXON||CR)return;try{CR=new Audio('audio/crowd.ogg');CR.loop=true;CR.volume=crVol;var p=CR.play();if(p&&p.catch)p.catch(function(){CR=null})}catch(e){CR=null}}
+function swell(v,ms){crTgt=v;clearTimeout(swell._t);swell._t=setTimeout(function(){crTgt=crBase},ms)}
+setInterval(function(){crVol+=(crTgt-crVol)*0.25;if(CR)try{CR.volume=Math.max(0,Math.min(1,crVol))}catch(e){}},100);
+window.addEventListener('pointerdown',crowdStart);window.addEventListener('keydown',crowdStart);
 function say(txt,ms){var el=$('comm');el.textContent=txt;el.classList.add('on');clearTimeout(say._t);say._t=setTimeout(function(){el.classList.remove('on')},ms||2600)}
 
 /* ---------- possession ---------- */
@@ -357,7 +362,7 @@ function tryShoot(p){
   ball.vx=dx/d*power; ball.vz=dz/d*power+spread*4;
   ball.vy=clamp(1.5+d*0.09+hold*3,2,7);
   ball.y=0.4; p.kickT=0.22;
-  G.stats.shots[p.team]++;
+  G.stats.shots[p.team]++;G.shotAt=Date.now();G.shotTeam=p.team;
   say(p.name+' بيصوّب!',1800);
 }
 function switchPlayer(){
@@ -475,7 +480,7 @@ function foul(tackler,victim){
   if(at){penalty(victim.team)}
   else {setPiece('freekick',victim.team,ball.x,ball.z)}
   if(n===1)say('كارت أصفر لـ'+tackler.name,2400);
-  else {say('كارت أحمر! '+tackler.name+' خارج الملعب',3000);vox('redcard'); tackler.off=true; tackler.mesh.visible=false}
+  else {say('كارت أحمر! '+tackler.name+' خارج الملعب',3000);vox('redcard');swell(0.42,4000); tackler.off=true; tackler.mesh.visible=false}
 }
 
 /* ---------- set pieces & rules ---------- */
@@ -512,7 +517,7 @@ function resumeSet(){
 }
 function goal(team){
   G.score[team]++;
-  say('هدف لـ'+teamName(team)+'!',4000);vox('goal');
+  say('هدف لـ'+teamName(team)+'!',4000);vox('goal');swell(0.55,5000);
   setPiece('goal',team===0?1:0,0,0);
   setTimeout(function(){if(!G.over)setPiece('kickoff',team===0?1:0,0,0)},100);
 }
@@ -558,6 +563,8 @@ function checkBounds(){
     var side=ball.x>0?0:1;
     if(Math.abs(ball.z)<GOALW/2&&ball.y<GOALH){goal(side);return}
     var attacking=side===0?0:1;
+    var recent=G.shotAt&&Date.now()-G.shotAt<3500;
+    if(recent){G.shotAt=0;if(last&&last.team!==G.shotTeam){vox('save');swell(0.4,3000)}else{vox('near');swell(0.45,3000)}}
     if(last&&last.team===attacking){
       G.stats.corners[attacking]++;
       setPiece('corner',attacking,ball.x,ball.z);
@@ -649,7 +656,7 @@ function loop(ts){
 }
 function halfTime(){
   G.mode='set'; G.setpiece={type:'ht',team:1,x:0,z:0,t:2.6};
-  say('نهاية الشوط الأول',4000);vox('halftime');
+  say('نهاية الشوط الأول',4000);vox('halftime');swell(0.05,7000);
   setTimeout(function(){
     G.players.forEach(function(p){p.x=p.base.x*0.5;p.z=p.base.z*0.5;p.vx=0;p.vz=0});
     ball.owner=null;ball.x=0;ball.z=0;ball.vx=0;ball.vz=0;
@@ -662,7 +669,7 @@ function finish(){
   G.over=true;
   var res={hg:G.score[0],ag:G.score[1],home:G.home?G.home.id:'',away:G.away?G.away.id:'',used:false,custom:!!G.custom,ts:Date.now()};
   try{localStorage.setItem('de-result',JSON.stringify(res))}catch(e){}
-  vox(G.score[0]>G.score[1]?'fullwin':G.score[0]<G.score[1]?'fullloss':'fulldraw');
+  crBase=0.05;swell(0.05,1e9);vox(G.score[0]>G.score[1]?'fullwin':G.score[0]<G.score[1]?'fullloss':'fulldraw');
   $('mh').textContent='نهاية الماتش';
   $('mp').textContent=teamName(0)+' '+G.score[0]+' - '+G.score[1]+' '+teamName(1);
   $('mb').textContent='رجوع للقائمة';
@@ -689,13 +696,14 @@ function startMatch(){
   if(k)giveBall(k);
   G.mode='play';
   $('load').style.display='none';
-  say('يلا بينا!',2500);vox('kickoff');
+  say('يلا بينا!',2500);vox('kickoff');crowdStart();swell(0.4,2500);
   requestAnimationFrame(loop);
 }
 function boot(){
   buildStadium(); buildBall(); bindInput(); resize(); applyQ();
   $('bp').onclick=function(){G.paused=!G.paused;$('bp').textContent=G.paused?'كمّل':'إيقاف'};
   $('bd').textContent='المستوى: '+DF.n;$('bd').onclick=function(){var ks=['easy','normal','hard'];var nk=ks[(ks.indexOf(DK)+1)%3];try{localStorage.setItem('de-diff',nk)}catch(e){}location.href=location.pathname+'?diff='+nk+location.search.replace(/[?&]diff=[^&]*/,'').replace(/^\?/,'&')};
+  $('bv').textContent=VOXON?'صوت: شغال':'صوت: مقفول';$('bv').onclick=function(){VOXON=!VOXON;try{localStorage.setItem('de-vox',VOXON?'1':'0')}catch(e){}$('bv').textContent=VOXON?'صوت: شغال':'صوت: مقفول';if(!VOXON&&CR){CR.pause();CR=null}if(VOXON)crowdStart()};
   $('bq').onclick=function(){Q=(Q+1)%3;applyQ();say('الجودة: '+(Q===2?'عالية':Q===1?'متوسطة':'خفيفة'),1800)};
   $('mb').onclick=function(){$('msg').classList.remove('on');G.paused=false};
   (window.AR?AR.load():Promise.resolve()).then(loadData).then(startMatch).catch(function(e){
