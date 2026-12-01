@@ -10,26 +10,23 @@ android {
         applicationId 'com.medanahlam.app'
         minSdk 23
         targetSdk 34
-        versionCode 1
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger() + 100
         versionName '0.1-match'
     }
 
     signingConfigs {
         release {
-            def ks = System.getenv('KEYSTORE_FILE')
-            if (ks) {
-                storeFile file(ks)
-                storePassword System.getenv('KEYSTORE_PASSWORD')
-                keyAlias System.getenv('KEY_ALIAS')
-                keyPassword System.getenv('KEY_PASSWORD')
-            }
+            storeFile file('medan.jks')
+            storePassword 'medanahlam'
+            keyAlias 'medan'
+            keyPassword 'medanahlam'
         }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug
+            signingConfig signingConfigs.release
         }
     }
 
