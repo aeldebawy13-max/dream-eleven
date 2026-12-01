@@ -29,6 +29,14 @@ h2{margin:0 0 10px;font-size:19px}
 .tag{font-size:11px;border-radius:8px;padding:1px 7px;background:rgba(212,154,154,.2);color:var(--red)}
 .lock{opacity:.55}
 .news .n{border-right:3px solid var(--acc);padding:6px 10px;margin-bottom:8px;background:var(--p);border-radius:10px}
-input,select,textarea{background:var(--p2);color:var(--ink);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px;font:inherit}button:disabled{opacity:.4}.btn[disabled]{cursor:default}</style></head><body>
+input,select,textarea{background:var(--p2);color:var(--ink);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px;font:inherit}button:disabled{opacity:.4}.btn[disabled]{cursor:default}.tap{cursor:pointer;text-decoration:underline dotted}
+.modal{position:fixed;inset:0;background:rgba(5,14,11,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:8px}
+.sheet{position:relative;background:var(--p);border-radius:16px;padding:14px;width:min(420px,100%);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto}
+.sheet .x{position:absolute;top:6px;left:6px;width:42px;height:42px;border:0;border-radius:50%;background:var(--p2);color:var(--ink);font-size:18px;cursor:pointer}
+.ch{display:flex;gap:12px;align-items:center;padding-left:46px}.ch .big{margin-right:auto;font:800 30px inherit;color:var(--acc)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px}
+.b{display:flex;align-items:center;gap:6px;font-size:12px}.b span{width:52px}.b i{flex:1;height:7px;background:var(--p2);border-radius:4px;overflow:hidden}.b u{display:block;height:100%;background:var(--g)}.b em{font-style:normal;width:22px;color:var(--g);font-weight:800}
+@media (max-height:420px){.bars{grid-template-columns:1fr 1fr 1fr}}
+</style></head><body>
 <div id="app"><nav id="nav"></nav><main id="main">جاري التحميل...</main></div>
-<script src="coach.js?v=1"></script></body></html>
+<script src="arabic.js?v=1"></script><script src="coach.js?v=2"></script></body></html>
