@@ -73,3 +73,6 @@ One version per season for every year of a player's career up to retirement. Eac
 
 ## Decision 1 Dec 2026, 7:55 AM: invented career stints
 Missing career data may be filled with invented stints. Each stint carries source: "wikidata" or "invented". The versions screen shows an "invented" label (Arabic: "مُختلَق") on every invented stint and its season versions. Wikidata-sourced stints show no label. NOT BUILT.
+
+## Added 1 Dec 2026, 8:21 AM: Legends
+A "Legends" section for retired players and players no longer in the 96 clubs. They keep season versions at the clubs where they played, shown in each club's history, with the same invented-label rules (source wikidata or invented, "مُختلَق" label on invented). Data: legends.json from the squad-correction task (not arrived). careers.json (2304 players keyed by wikidata_qid, stint sources wikidata / mixed / invented) arrived 7:57; 298 players have fully invented careers, invented clubs are random same-country picks, retired_year is mostly null so an in-game retirement age rule is needed. Mixed stints are labeled invented too. Key on qid. NOT BUILT.
