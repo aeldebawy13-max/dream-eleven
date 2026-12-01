@@ -379,7 +379,12 @@ function buildSDB(v3){
       out.push({id:'v'+hs(p.id),n:ar,pos:posMap(p.position),r:p.overall,age:p.age||25,lg:p.id.split('-')[0],club:ca,nat:p.nationality,est:p.ratings_estimated,h:nrm(en+' '+ar+' '+tr+' '+(c.name||'')+' '+ca)})});
     DATA.real.forEach(function(p){var c=byId[p.club_id];if(!c||!p.position)return;var r0=mul(hs(p.club_id+p.name)),rt=clamp(Math.round(TMEAN[c.tier]+gauss(r0)*3),30,80),ar=p.name_ar||AR.tr(p.name),age=p.birth_date?clamp(2026-(+p.birth_date.slice(0,4)),16,42):20+Math.floor(r0()*14);
       out.push({id:'g'+hs(p.club_id+p.name),n:ar,pos:posMap(p.position),r:rt,age:age,lg:'eg',club:cname(c),nat:NAT[p.nationality]||'مصر',est:1,h:nrm(p.name+' '+ar+' '+(c.name||'')+' '+cname(c))})});
-    SDB=out;SLOAD=false;runSearch();
+    fetch('data/stars.json').then(function(r){return r.json()}).catch(function(){return []}).then(function(st){
+    st.forEach(function(p){var ex=out.filter(function(q){return q.h.indexOf(nrm(p.en))>=0})[0];
+      if(ex){ex.h+=' '+nrm(p.ar);return}
+      var ar=p.ar.split(' ')[0];if(p.nat==='Egypt'&&p.club==='أسطورة')return;
+      out.push({id:'s'+hs(p.en),n:p.ar.split(' ').slice(0,2).join(' '),pos:p.pos,r:p.r,age:p.age,lg:'st',club:p.club+' (آخر معلومة)',nat:p.nat,est:1,h:nrm(p.en+' '+p.ar+' '+p.club)})});
+    SDB=out;SLOAD=false;runSearch();});
   });
 }
 function ensureSDB(){
