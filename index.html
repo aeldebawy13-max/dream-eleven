@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دريم إيليفن</title>
+<style>
+:root{--bg:#13231e;--p:#1b322a;--p2:#223d33;--ink:#eaf3ec;--ink2:#a9c4b5;--acc:#d1b685;--g:#8fc4aa;--red:#d49a9a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',system-ui,sans-serif;overflow:hidden}
+#app{display:flex;height:100%;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+nav{width:25%;max-width:210px;min-width:130px;background:var(--p);display:flex;flex-direction:column;padding:8px;gap:6px;overflow-y:auto}
+.brand{font-weight:800;font-size:17px;color:var(--acc);padding:4px 6px}
+nav button{display:flex;align-items:center;gap:8px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 14px inherit;padding:10px;text-align:right;cursor:pointer}
+nav button.on{background:var(--p2);box-shadow:inset 3px 0 0 var(--acc)}
+nav .ic{font-size:17px}
+main{flex:1;overflow-y:auto;padding:12px 16px}
+h2{margin:0 0 10px;font-size:19px}
+.card{background:var(--p);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;background:linear-gradient(140deg,#8fc4aa,#5a9b84);color:#10231d;font:800 15px inherit;padding:11px 22px;cursor:pointer}
+.btn.s{background:var(--p2);color:var(--ink);padding:7px 12px;font-size:12px}
+.muted{color:var(--ink2);font-size:12px}
+.pitch{position:relative;background:linear-gradient(#3f7c58,#4a8d63);border-radius:14px;height:min(70vh,330px);border:2px solid rgba(255,255,255,.35)}
+.slot{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:10px;font-weight:700;width:56px}
+.slot svg{display:block;margin:0 auto}
+.slot i{font-style:normal;display:block;background:rgba(10,24,20,.6);border-radius:6px;padding:0 3px;margin-top:1px}
+.list .it{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07)}
+.pos{background:var(--p2);border-radius:8px;padding:1px 7px;font-size:11px;font-weight:800;color:var(--acc);min-width:38px;text-align:center}
+.rt{font-weight:800;color:var(--g);min-width:26px}
+.tag{font-size:11px;border-radius:8px;padding:1px 7px;background:rgba(212,154,154,.2);color:var(--red)}
+.lock{opacity:.55}
+.news .n{border-right:3px solid var(--acc);padding:6px 10px;margin-bottom:8px;background:var(--p);border-radius:10px}
+</style></head><body>
+<div id="app"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+(function(){
+var NM=['أحمد','محمد','محمود','عمر','يوسف','كريم','طارق','سامح','هشام','وليد','إسلام','مصطفى','حسام','ياسر','عادل','رامي','شريف','خالد','نادر','أيمن','سيد','عبدالله'],FN=['السيد','حسن','علي','إبراهيم','فتحي','منصور','الشناوي','عبد العال'];
+var SLOTS=[['GK',50,90],['LB',16,70],['CB',38,74],['CB',62,74],['RB',84,70],['CM',26,48],['CDM',50,54],['CM',74,48],['LW',20,22],['ST',50,16],['RW',80,22]];
+var BENCH=['GK','CB','CM','ST','LW','RB','CB'];
+function H(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function gen(){var sq=[],used={};function nm(i){var n;do{n=NM[Math.floor(Math.random()*NM.length)]+' '+FN[Math.floor(Math.random()*FN.length)]}while(used[n]);used[n]=1;return n}
+ SLOTS.map(function(s){return s[0]}).concat(BENCH).forEach(function(pos){sq.push({n:nm(),pos:pos,r:48+Math.floor(Math.random()*26),age:18+Math.floor(Math.random()*17),inj:0,v:200+Math.floor(Math.random()*1800)})});return sq}
+var S;try{S=JSON.parse(localStorage.getItem('de-save')||'null')}catch(e){}
+if(!S||!S.squad){S={club:'فريقك',budget:5000,mode:'coach',season:1,week:1,squad:gen(),news:[{h:'بداية الموسم',b:'الإدارة واثقة في مشروعك الجديد. أول ماتش قريب.'}],market:[]};
+ for(var i=0;i<8;i++){var ps=['CB','CM','ST','LW','RB','CDM'][i%6];S.market.push({n:NM[(i*5+3)%NM.length]+' '+FN[(i*3)%FN.length],pos:ps,r:50+(i*3)%22,age:19+i%10,v:300+i*220})}save()}
+function save(){try{localStorage.setItem('de-save',JSON.stringify(S))}catch(e){}}
+/* consume match result */
+try{var rs=JSON.parse(localStorage.getItem('de-result')||'null');if(rs&&!rs.used){rs.used=true;localStorage.setItem('de-result',JSON.stringify(rs));S.news.unshift({h:S.club+' '+rs.hg+' - '+rs.ag+' '+rs.opp,b:rs.hg>rs.ag?'فوز يرفع المعنويات.':rs.hg<rs.ag?'خسارة والإدارة بتسأل.':'تعادل بطعم المرارة.'});
+ var xi=S.squad.slice(0,11),inj=0;xi.forEach(function(p){if(!p.inj&&Math.random()<.07){p.inj=1+Math.floor(Math.random()*3);inj++;S.news.unshift({h:'إصابة '+p.n,b:p.pos+' خارج الحسابات '+p.inj+' جولات.'})}});S.squad.forEach(function(p){if(p.inj>0&&!(xi.indexOf(p)>=0&&p.inj==0))p.inj=Math.max(0,p.inj-(xi.indexOf(p)>=0?0:1))});save()}}catch(e){}
+function shirt(n,sz,lab){var h=H(n),c=['#4f7f9a','#7a6a9a','#9a6a5a','#5f8f78','#8f8a5a','#6a7f8f'][h%6];return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 40 40"><path d="M13 3 L7 6 L2 13 L8 17 L10 15 L10 35 L30 35 L30 15 L32 17 L38 13 L33 6 L27 3 C25 6 15 6 13 3 Z" fill="'+c+'" stroke="#e8efe9" stroke-width="1"/><text x="20" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#f3f7f2">'+lab+'</text></svg>'}
+var SEC=[['modes','🎮','المودات'],['lineup','👕','التشكيلة'],['medical','🩺','الإصابات والطاقم الطبي'],['news','📰','الأخبار والجرايد'],['transfers','🤝','الانتقالات والمفاوضات'],['more','⋯','الباقي']];
+var cur=localStorage.getItem('de-tab')||'modes';
+function nav(){var el=document.getElementById('nav');el.innerHTML='<div class="brand">دريم إيليفن</div>'+SEC.map(function(s){return '<button data-k="'+s[0]+'" class="'+(s[0]==cur?'on':'')+'"><span class="ic">'+s[1]+'</span>'+s[2]+'</button>'}).join('');
+ el.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.k;localStorage.setItem('de-tab',cur);render()}})}
+var MODES=[['coach','مود المدرب 1930 - 2050',true],['mw','رجال وستات 2000 - دلوقتي',false],['player','مود اللاعب: بتنتقل وبتلعب بالجويستيك',false],['big','المود الكبير: لاعب بشكل ثلاثي الأبعاد',false]];
+function view(){var k=cur,h='';
+ if(k=='modes'){h='<h2>المودات</h2>'+MODES.map(function(m){return '<div class="card row '+(m[2]?'':'lock')+'"><div style="flex:1"><b>'+m[1]+'</b><div class="muted">'+(m[2]?(S.mode==m[0]?'شغال دلوقتي':'متاح'):'قريب')+'</div></div>'+(m[2]?'<button class="btn s" data-mode="'+m[0]+'">'+(S.mode==m[0]?'مُفعّل':'بدّل')+'</button>':'')+'</div>'}).join('')+'<div class="row" style="margin-top:12px"><button class="btn" id="play">ابدأ ماتش 11 ضد 11</button></div>'}
+ if(k=='lineup'){h='<h2>التشكيلة 4-3-3</h2><div class="pitch">'+SLOTS.map(function(s,i){var p=S.squad[i];return '<div class="slot" style="left:'+s[1]+'%;top:'+s[2]+'%">'+shirt(p.n,38,p.r)+'<i>'+p.n.split(' ')[0]+' · '+s[0]+(p.inj>0?' 🩹':'')+'</i></div>'}).join('')+'</div><div class="muted" style="margin-top:6px">الرقم على القميص هو تقييم اللاعب. اللاعب المصاب بيتشال تلقائي من البداية.</div><div class="card list" style="margin-top:8px"><b>الدكة</b>'+S.squad.slice(11).map(function(p){return '<div class="it">'+shirt(p.n,28,p.r)+'<span class="pos">'+p.pos+'</span><span style="flex:1">'+p.n+'</span><span class="rt">'+p.r+'</span></div>'}).join('')+'</div>'}
+ if(k=='medical'){var inj=S.squad.filter(function(p){return p.inj>0});h='<h2>الإصابات والطاقم الطبي</h2><div class="card list">'+(inj.length?inj.map(function(p){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1">'+p.n+'</span><span class="tag">'+p.inj+' جولات</span><button class="btn s" data-heal="'+p.n+'">علاج فوري '+Math.max(50,Math.round(p.v*.2))+'</button></div>'}).join(''):'<div class="muted">مفيش مصابين دلوقتي.</div>')+'</div><div class="muted">الطاقم الطبي (مستويات وتجديد) في نسخة جاية.</div>'}
+ if(k=='news'){h='<h2>الأخبار والجرايد</h2><div class="news">'+S.news.slice(0,30).map(function(n){return '<div class="n"><b>'+n.h+'</b><div class="muted">'+n.b+'</div></div>'}).join('')+'</div>'}
+ if(k=='transfers'){h='<h2>الانتقالات والمفاوضات</h2><div class="muted">الرصيد: '+S.budget+' ألف</div><div class="card list">'+S.market.map(function(p,i){return '<div class="it">'+shirt(p.n,28,p.r)+'<span class="pos">'+p.pos+'</span><span style="flex:1">'+p.n+' <span class="muted">'+p.age+' سنة</span></span><span class="rt">'+p.r+'</span><button class="btn s" data-buy="'+i+'">اتفاوض '+p.v+'</button></div>'}).join('')+'</div>'}
+ if(k=='more'){h='<h2>الباقي</h2><div class="card">النادي والمالية، الملعب والتذاكر، التدريب، الجوائز، الإعدادات: جايين بعد الماتش والقوائم.</div><button class="btn s" id="reset">ابدأ حفظ جديد</button>'}
+ return h}
+function render(){nav();var m=document.getElementById('main');m.innerHTML=view();
+ var pl=document.getElementById('play');if(pl)pl.onclick=function(){save();location.href='match.html?home='+encodeURIComponent(S.club)};
+ m.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){S.mode=b.dataset.mode;save();render()}});
+ m.querySelectorAll('[data-heal]').forEach(function(b){b.onclick=function(){var p=S.squad.find(function(x){return x.n==b.dataset.heal});var f=Math.max(50,Math.round(p.v*.2));if(S.budget<f){alert('الميزانية مش كفاية');return}S.budget-=f;p.inj=0;save();render()}});
+ m.querySelectorAll('[data-buy]').forEach(function(b){b.onclick=function(){var i=+b.dataset.buy,p=S.market[i];if(S.budget<p.v){alert('الميزانية مش كفاية');return}S.budget-=p.v;S.market.splice(i,1);p.inj=0;S.squad.push(p);S.news.unshift({h:'تعاقد مع '+p.n,b:p.pos+' بتقييم '+p.r});save();render()}});
+ var r=document.getElementById('reset');if(r)r.onclick=function(){localStorage.removeItem('de-save');location.reload()}}
+render();
+})();
+</script></body></html>
