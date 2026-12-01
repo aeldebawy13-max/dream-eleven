@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>دريم إيليفن</title>
+<title>ميدان الأحلام</title>
 <style>
 :root{--bg:#13231e;--p:#1b322a;--p2:#223d33;--ink:#eaf3ec;--ink2:#a9c4b5;--acc:#d1b685;--g:#8fc4aa;--red:#d49a9a}
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ try{var rs=JSON.parse(localStorage.getItem('de-result')||'null');if(rs&&!rs.used
 function shirt(n,sz,lab){var h=H(n),c=['#4f7f9a','#7a6a9a','#9a6a5a','#5f8f78','#8f8a5a','#6a7f8f'][h%6];return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 40 40"><path d="M13 3 L7 6 L2 13 L8 17 L10 15 L10 35 L30 35 L30 15 L32 17 L38 13 L33 6 L27 3 C25 6 15 6 13 3 Z" fill="'+c+'" stroke="#e8efe9" stroke-width="1"/><text x="20" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="#f3f7f2">'+lab+'</text></svg>'}
 var SEC=[['modes','🎮','المودات'],['lineup','👕','التشكيلة'],['medical','🩺','الإصابات والطاقم الطبي'],['news','📰','الأخبار والجرايد'],['transfers','🤝','الانتقالات والمفاوضات'],['more','⋯','الباقي']];
 var cur=localStorage.getItem('de-tab')||'modes';
-function nav(){var el=document.getElementById('nav');el.innerHTML='<div class="brand">دريم إيليفن</div>'+SEC.map(function(s){return '<button data-k="'+s[0]+'" class="'+(s[0]==cur?'on':'')+'"><span class="ic">'+s[1]+'</span>'+s[2]+'</button>'}).join('');
+function nav(){var el=document.getElementById('nav');el.innerHTML='<div class="brand">ميدان الأحلام</div>'+SEC.map(function(s){return '<button data-k="'+s[0]+'" class="'+(s[0]==cur?'on':'')+'"><span class="ic">'+s[1]+'</span>'+s[2]+'</button>'}).join('');
  el.querySelectorAll('button').forEach(function(b){b.onclick=function(){cur=b.dataset.k;localStorage.setItem('de-tab',cur);render()}})}
 var MODES=[['coach','مود المدرب 1930 - 2050',true],['mw','رجال وستات 2000 - دلوقتي',false],['player','مود اللاعب: بتنتقل وبتلعب بالجويستيك',false],['big','المود الكبير: لاعب بشكل ثلاثي الأبعاد',false]];
 function view(){var k=cur,h='';
