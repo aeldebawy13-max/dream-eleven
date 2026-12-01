@@ -22,7 +22,7 @@ R.outputEncoding=T.sRGBEncoding;
 var scene=new T.Scene();
 scene.background=new T.Color(0x14202a);
 scene.fog=new T.Fog(0x14202a,140,320);
-var cam=new T.PerspectiveCamera(48,1,0.5,600);
+var cam=new T.PerspectiveCamera(42,1,0.5,600);
 function resize(){var w=window.innerWidth,h=window.innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 window.addEventListener('resize',resize);
 
@@ -277,7 +277,7 @@ function readKeys(){
 function dirOf(team){return team===0?1:-1}
 function clamp(v,a,b){return v<a?a:(v>b?b:v)}
 function dist(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
-var SX=-1; /* screen-right maps to world -x for this camera side */
+var SX=1; /* screen-right maps to world -x for this camera side */
 function teamName(t){var c=t?G.away:G.home;return c?c.short_name:'فريق'}
 function say(txt,ms){var el=$('comm');el.textContent=txt;el.classList.add('on');clearTimeout(say._t);say._t=setTimeout(function(){el.classList.remove('on')},ms||2600)}
 
@@ -296,7 +296,7 @@ function giveBall(p){ball.owner=p;ball.lastTouch=p;ball.cool=0.18;ball.vx=0;ball
 /* ---------- actions ---------- */
 function tryPass(p){
   if(!p||ball.owner!==p)return;
-  var fx=SX*inp.x, fz=-inp.z;
+  var fx=SX*inp.x, fz=inp.z;
   var dirx=dirOf(p.team), dirz=0;
   if(Math.hypot(inp.x,inp.z)>0.25){dirx=fx;dirz=fz}
   var best=null,bs=-1e9;
@@ -350,7 +350,7 @@ function updatePlayer(p,dt){
   if(isCtrl&&G.mode==='play'){
     var mag=Math.hypot(inp.x,inp.z);
     tx=p.x+(mag>0.05?SX*inp.x*6:0);
-    tz=p.z+(mag>0.05?-inp.z*6:0);
+    tz=p.z+(mag>0.05?inp.z*6:0);
     speedMul=inp.sprint?1.24:1;
     if(p.gk)speedMul*=0.9;
   } else if(p.gk){
@@ -540,9 +540,9 @@ var camX=0;
 function updateCamera(dt){
   var tx=clamp(ball.x*0.88,-L/2+10,L/2-10);
   camX+=(tx-camX)*Math.min(1,dt*2.6);
-  cam.position.set(camX*0.92,14.5,-22.5+camX*0.05);
+  cam.position.set(camX*0.92,26,38+camX*0.05);
   cam.lookAt(camX*0.9,1.1,ball.z*0.12);
-  sun.position.set(camX-40,80,-30); sun.target.position.set(camX,0,0); sun.target.updateMatrixWorld();
+  sun.position.set(camX-40,80,30); sun.target.position.set(camX,0,0); sun.target.updateMatrixWorld();
 }
 function hud(){
   var mm=Math.floor(G.t/60), ss=Math.floor(G.t%60);
