@@ -264,24 +264,26 @@ function toMatchPlayer(p,i,club){
   return {id:p.id,name:p.n,position:p.pos,overall:b,pace:g(b+(att?4:0)-(gk?15:0)),shooting:g(b+(att?6:def?-14:-4)-(gk?25:0)),passing:g(b+(def?-4:2)),dribbling:g(b+(att?4:def?-8:0)-(gk?25:0)),defending:g(b+(def?8:att?-18:-6)),physical:g(b+(def?3:0))};
 }
 function squadForMatch(id){return id===C.club?xiOf():bestXI(squadFor(id))}
+function livePl(p){return {id:p.id,n:p.n,pos:p.pos,r:p.r,age:p.age,inj:p.inj||0}}
 function playMatch(){
   var fx=nextFixture();if(!fx)return;
   var me=xiOf();if(me.some(function(p){return !p})){alert('التشكيلة ناقصة، مفيش لاعب كفاية في مركز.');return}
-  var opp=bestXI(squadFor(fx.opp));
+  var osq=squadFor(fx.opp),opp=bestXI(osq);
+  if(opp.some(function(p){return !p})){opp=osq.slice(0,11)}
   var oc=byId[fx.opp],uc=byId[C.club];
-  var pkg={home:{id:uc.id,short_name:cname(uc),players:me.map(function(p,i){return toMatchPlayer(p,i,uc.id)})},
-           away:{id:oc.id,short_name:cname(oc),players:opp.map(function(p,i){return p?toMatchPlayer(p,i,oc.id):null}).filter(Boolean)},
+  var pkg={me:{id:uc.id,name:cname(uc),squad:C.sq.map(livePl),xi:me.map(function(p){return p.id})},
+           opp:{id:oc.id,name:cname(oc),squad:osq.map(livePl),xi:opp.map(function(p){return p.id})},
            ts:Date.now(),back:'coach.html'};
   C.pending={w:C.week,opp:fx.opp,home:fx.home,comp:fx.comp||null,k:fx.comp?C.comp[fx.comp].k:0};save();
-  try{localStorage.setItem('de-custom',JSON.stringify(pkg))}catch(e){}
-  location.href='game3d.html?custom=1';
+  try{localStorage.setItem('de-live',JSON.stringify(pkg))}catch(e){}
+  location.href='live.html';
 }
 function consumeResult(){
   var rs;try{rs=JSON.parse(localStorage.getItem('de-result')||'null')}catch(e){}
   if(!rs||rs.used||!rs.custom||!C||!C.pending)return;
   rs.used=true;try{localStorage.setItem('de-result',JSON.stringify(rs))}catch(e){}
   var fx={home:C.pending.home,opp:C.pending.opp,comp:C.pending.comp};
-  if(C.pending.w===C.week&&C.phase==='play'&&(!fx.comp||C.comp[fx.comp].k===C.pending.k)){var p=C.pending;C.pending=null;advance(rs.hg,rs.ag,fx)}else C.pending=null;
+  if(C.pending.w===C.week&&C.phase==='play'&&(!fx.comp||C.comp[fx.comp].k===C.pending.k)){var p=C.pending;C.pending=null;advance(rs.hg,rs.ag,fx);if(rs.ev&&rs.ev.length){C.news.unshift({h:'تفاصيل الماتش'+(rs.star?' - نجم الماتش: '+rs.star:''),b:rs.ev.join(' | ')})}}else C.pending=null;
   save();
 }
 function quickSim(){
@@ -331,7 +333,7 @@ function homeView(){
   if(windowOpen())h+='<div class="card" style="border:1px solid var(--acc)">باب الانتقالات مفتوح '+(C.week===0?'(الصيف: يوليو - أغسطس)':'(الشتاء: يناير)')+'. ادخل على الانتقالات.</div>';
   if(fx){var o=byId[fx.opp];
     h+='<div class="card"><b>الماتش الجاي'+(fx.comp?' ('+CN[fx.comp]+')':' (الدوري)')+':</b> '+(fx.home?'':'(بره) ')+esc(cname(o))+' <span class="muted">قوته '+Math.round(strOf(fx.opp))+'</span>';
-    h+='<div class="row" style="margin-top:10px"><button class="btn" data-act="play">العب الماتش (3D)</button><button class="btn s" data-act="sim">محاكاة الماتش</button><button class="btn s" data-act="simseason">محاكاة لحد آخر الموسم</button></div></div>';
+    h+='<div class="row" style="margin-top:10px"><button class="btn" data-act="play">ادخل الماتش كمدرب</button><button class="btn s" data-act="sim">محاكاة الماتش</button><button class="btn s" data-act="simseason">محاكاة لحد آخر الموسم</button></div></div>';
   }else h+='<div class="card">الجولة دي فاضية ليك (راحة).<div class="row"><button class="btn s" data-act="sim">كمّل</button></div></div>';
   h+='<div class="card list"><b>آخر النتايج</b>'+C.log.slice(-5).reverse().map(function(l){return '<div class="it"><span class="pos">ج'+(l.comp?'🏆':l.w)+'</span><span style="flex:1">'+esc(cname(byId[l.opp]))+'</span><b>'+l.ug+' - '+l.og+'</b></div>'}).join('')+'</div>';
   return h;
@@ -377,7 +379,7 @@ function buildSDB(v3){
   var out=[],cl={};
   fetch('data/clubs.json').then(function(r){return r.json()}).catch(function(){return []}).then(function(cs){
     cs.forEach(function(c){cl[c.id]=c});
-    v3.forEach(function(p){var c=cl[p.club_id]||{},ca=c.id?AR.club(c):'',en=p.name,ar=AR.player(p),tr=AR.tr(p.name);
+    v3.forEach(function(p){var c=cl[p.club_id]||{},ca=c.id?AR.club(c):'',en=p.name,ar=AR.player(p).replace(/\s*\(.*?\)\s*/g,' ').trim(),tr=AR.tr(p.name);
       out.push({id:'v'+hs(p.id),n:ar,pos:posMap(p.position),r:p.overall,age:p.age||25,lg:p.id.split('-')[0],club:ca,nat:p.nationality,est:p.ratings_estimated,h:nrm(en+' '+ar+' '+tr+' '+(c.name||'')+' '+ca)})});
     DATA.real.forEach(function(p){var c=byId[p.club_id];if(!c||!p.position)return;var r0=mul(hs(p.club_id+p.name)),rt=clamp(Math.round(TMEAN[c.tier]+gauss(r0)*3),30,80),ar=p.name_ar||AR.tr(p.name),age=p.birth_date?clamp(2026-(+p.birth_date.slice(0,4)),16,42):20+Math.floor(r0()*14);
       out.push({id:'g'+hs(p.club_id+p.name),n:ar,pos:posMap(p.position),r:rt,age:age,lg:'eg',club:cname(c),nat:NAT[p.nationality]||'مصر',est:1,h:nrm(p.name+' '+ar+' '+(c.name||'')+' '+cname(c))})});
