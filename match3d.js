@@ -412,7 +412,7 @@ function updateBall(dt){
     ball.vx*=f; ball.vz*=f;
     if(Math.hypot(ball.vx,ball.vz)<0.35&&ball.y<=0.22){ball.vx=0;ball.vz=0}
   }
-  ball.cool=Math.max(0,ball.cool-dt);
+  ball.cool=Math.max(0,ball.cool-dt);G.tkCool=Math.max(0,(G.tkCool||0)-dt);
   if(ballMesh){
     ballMesh.position.set(ball.x,ball.y,ball.z);
     var sp=Math.hypot(ball.vx,ball.vz);
@@ -430,10 +430,10 @@ function updateBall(dt){
   }
   if(ball.owner&&G.mode==='play'){
     var o=ball.owner, t=nearestToBall(o.team===0?1:0);
-    if(t&&!t.gk&&dist(t,o)<1.25&&t.kickT<=0){
+    if(t&&!t.gk&&dist(t,o)<1.25&&t.kickT<=0&&(G.tkCool||0)<=0){G.tkCool=2.5;
       var win=(t.df+Math.random()*40)>(o.dr+o.ph*0.4+Math.random()*40);
       if(win){giveBall(t);t.kickT=0.25;say(t.name+' بياخد الكورة',1500)}
-      else if(Math.random()<0.5){foul(t,o)}
+      else if(Math.random()<0.18){foul(t,o)}
     }
   }
 }
