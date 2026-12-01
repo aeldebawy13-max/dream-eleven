@@ -176,12 +176,16 @@ var G={
 var SLOTS=[['GK',-0.94,0],['LB',-0.6,-0.62],['CB',-0.66,-0.2],['CB',-0.66,0.2],['RB',-0.6,0.62],
            ['CDM',-0.34,0],['CM',-0.2,-0.42],['CM',-0.2,0.42],['LW',0.26,-0.66],['ST',0.36,0],['RW',0.26,0.66]];
 var NEED=['GK','LB','CB','CB','RB','CDM','CM','CM','LW','ST','RW'];
+var GRP={GK:'G',CB:'D',LB:'D',RB:'D',CDM:'M',CM:'M',CAM:'M',LW:'F',RW:'F',ST:'F'};
 function pickXI(squad){
   var pool=squad.slice(), out=[];
   NEED.forEach(function(pos){
-    var i=pool.findIndex(function(p){return p.position===pos});
-    if(i<0){var best=0;pool.forEach(function(p,j){if(p.overall>(pool[best].overall||0))best=j});i=best}
-    out.push(pool.splice(i,1)[0]);
+    var best=-1;
+    pool.forEach(function(p,j){if(p.position===pos&&(best<0||p.overall>pool[best].overall))best=j});
+    if(best<0)pool.forEach(function(p,j){if(GRP[p.position]===GRP[pos]&&(best<0||p.overall>pool[best].overall))best=j});
+    if(best<0)pool.forEach(function(p,j){if(p.position!=='GK'&&(best<0||p.overall>pool[best].overall))best=j});
+    if(best<0)best=0;
+    out.push(pool.splice(best,1)[0]);
   });
   return out;
 }
@@ -208,7 +212,8 @@ function resetPositions(){
 var DATA={leagues:[],clubs:[],fixtures:[],players:[]};
 function loadData(){
   var real=qs().pack!=='fictional';
-  var pf=real?fetch('data/players-real.json').then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('data/players.json').then(function(r){return r.json()})}):fetch('data/players.json').then(function(r){return r.json()});
+  function jf(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  var pf=real?jf('data/players-real-v2.json').catch(function(){return jf('data/players-real.json')}).catch(function(){return jf('data/players.json')}):jf('data/players.json');
   return Promise.all([fetch('data/leagues.json').then(function(r){return r.json()}),fetch('data/clubs.json').then(function(r){return r.json()}),fetch('data/fixtures.json').then(function(r){return r.json()}),pf]).then(function(a){
     DATA.leagues=a[0];DATA.clubs=a[1];DATA.fixtures=a[2];DATA.players=a[3];
     DATA.real=!!(a[3][0]&&a[3][0].wikidata_qid);
