@@ -297,8 +297,11 @@ var SX=1; /* screen-right maps to world -x for this camera side */
 function teamName(t){var c=t?G.away:G.home;return c?c.short_name:'فريق'}
 /* ---------- commentary audio (files optional; missing ones are skipped) ---------- */
 var VOX={kickoff:3,goal:6,save:4,near:3,redcard:3,foul:2,penalty:2,halftime:3,fullwin:2,fulldraw:2,fullloss:2},VOXON=localStorage.getItem('de-vox')!=='0',voxLast={},voxEl=null,voxBusy=0;
+var REAL={fullwin:['real2','real3'],fulldraw:['real2','real3'],fullloss:['real3'],goal:['real1']};
 function vox(ev){
   if(!VOXON||!VOX[ev])return;
+  var rl=REAL[ev],useReal=rl&&window.__realClips&&Math.random()<(ev==='goal'?(G.half===2?0.25:0):0.4);
+  if(useReal){try{if(voxEl)voxEl.pause();var nm=rl[Math.floor(Math.random()*rl.length)];voxEl=new Audio('audio/'+nm+'.mp3');voxBusy=Date.now()+4500;voxEl.onerror=function(){voxBusy=0};var pq=voxEl.play();if(pq&&pq.catch)pq.catch(function(){voxBusy=0});return}catch(e){}}
   var now=Date.now();if(voxBusy>now&&ev!=='goal'&&ev!=='redcard')return;
   var n=1+Math.floor(Math.random()*VOX[ev]);if(n===voxLast[ev])n=n%VOX[ev]+1;voxLast[ev]=n;
   try{
@@ -308,6 +311,7 @@ function vox(ev){
     var pr=voxEl.play();if(pr&&pr.catch)pr.catch(function(){voxBusy=0});
   }catch(e){}
 }
+fetch('audio/real1.mp3',{method:'HEAD'}).then(function(r){window.__realClips=r.ok}).catch(function(){});
 var CR=null,crBase=0.16,crTgt=0.16,crVol=0.16;
 function crowdStart(){if(!VOXON||CR)return;try{CR=new Audio('audio/crowd.ogg');CR.loop=true;CR.volume=crVol;var p=CR.play();if(p&&p.catch)p.catch(function(){CR=null})}catch(e){CR=null}}
 function swell(v,ms){crTgt=v;clearTimeout(swell._t);swell._t=setTimeout(function(){crTgt=crBase},ms)}
