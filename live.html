@@ -42,6 +42,10 @@ h4{margin:10px 0 5px;font-size:13px;color:var(--acc)}
 .pr .bar i{display:block;height:100%;background:var(--g)}
 .muted{color:var(--ink2);font-size:12px}
 .st{display:flex;align-items:center;gap:6px;margin:5px 0}.st span{width:74px;font-size:12px;color:var(--ink2)}.st i{flex:1;height:8px;border-radius:4px;background:var(--red);overflow:hidden;display:block;direction:ltr}.st u{display:block;height:100%;background:var(--g)}.st b{width:62px;font-size:12px;text-align:center;direction:ltr}
+.bs{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:12px}.bs span{color:var(--ink2);min-width:62px}.bs b{min-width:34px;text-align:center}.bs i{flex:1;height:7px;border-radius:4px;background:var(--red);overflow:hidden;display:block;direction:ltr}.bs u{display:block;height:100%;background:var(--g)}.bs i.dm{background:#3a4f47}.bs i.dm u{background:var(--acc)}
+#bars{padding:5px 10px 2px;background:var(--p)}
+#alert{display:none;margin:4px 6px;padding:8px 10px;border:1px solid var(--acc);border-radius:12px;background:#2a4136;font-size:13px}
+.msg2{margin:8px 0;padding:8px;border-radius:10px;background:var(--p2);font-size:13px}
 #end{position:absolute;inset:0;background:rgba(10,22,18,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:12px}
 #end .box{background:var(--p);border-radius:16px;padding:16px;width:min(420px,100%);text-align:center;max-height:100%;overflow-y:auto}
 #end .big{font:800 34px inherit;color:var(--acc);direction:ltr;margin:6px 0}
@@ -52,8 +56,8 @@ h4{margin:10px 0 5px;font-size:13px;color:var(--acc)}
 <div id="sb"><span class="tn" id="n0"></span><span class="sc" id="sc">0 - 0</span><span class="tn" id="n1"></span></div>
 <span id="mn">0'</span><button class="bt" id="sp1">×1</button><button class="bt" id="sp2">×2</button><button class="bt" id="sp4">×4</button><button class="bt" id="bPause">إيقاف</button><button class="bt" id="bSkip">للنهاية</button></div>
 <div id="mid"><div id="pw"><canvas id="cv"></canvas><div id="banner"></div></div>
-<div id="side"><div id="tabs"><button class="bt on" data-t="ev">أحداث</button><button class="bt" data-t="tac">تكتيك</button><button class="bt" data-t="sub">تبديل</button><button class="bt" data-t="stat">أرقام</button></div><div id="body"></div></div></div>
+<div id="side"><div id="bars"></div><div id="alert"></div><div id="tabs"><button class="bt on" data-t="ev">أحداث</button><button class="bt" data-t="tac">تكتيك</button><button class="bt" data-t="sub">تبديل</button><button class="bt" data-t="stat">أرقام</button></div><div id="body"></div></div></div>
 <div id="end"><div class="box" id="endbox"></div></div>
 </div>
-<script src="live.js?v=4"></script>
+<script src="live.js?v=5"></script>
 </body></html>
