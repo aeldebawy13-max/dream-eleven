@@ -213,7 +213,7 @@ var DATA={leagues:[],clubs:[],fixtures:[],players:[]};
 function loadData(){
   var real=qs().pack!=='fictional';
   function jf(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
-  var pf=real?jf('data/players-real-v2.json').catch(function(){return jf('data/players-real.json')}).catch(function(){return jf('data/players.json')}):jf('data/players.json');
+  var pf=real?jf('data/players-real-v3.json').catch(function(){return jf("data/players-real-v2.json")}).catch(function(){return jf('data/players.json')}):jf('data/players.json');
   return Promise.all([fetch('data/leagues.json').then(function(r){return r.json()}),fetch('data/clubs.json').then(function(r){return r.json()}),fetch('data/fixtures.json').then(function(r){return r.json()}),pf]).then(function(a){
     DATA.leagues=a[0];DATA.clubs=a[1];DATA.fixtures=a[2];DATA.players=a[3];
     DATA.real=!!(a[3][0]&&a[3][0].wikidata_qid);
