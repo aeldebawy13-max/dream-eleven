@@ -368,8 +368,48 @@ function medView(){
   return '<h2>الإصابات والطاقم الطبي</h2><div class="card list">'+(inj.length?inj.map(function(p){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1">'+esc(p.n)+'</span><span class="tag">'+p.inj+' جولات</span></div>'}).join(''):'<div class="it muted">مفيش مصابين.</div>')+'</div>';
 }
 function newsView(){return '<h2>الأخبار والجرايد</h2><div class="news">'+C.news.slice(0,40).map(function(n){return '<div class="n"><b>'+esc(n.h)+'</b><div class="muted">'+esc(n.b)+'</div></div>'}).join('')+'</div>'}
+/* ---------- player search ---------- */
+var TQ={q:'',pos:'',lg:''},SDB=null,SLOAD=false,SR=[];
+function nrm(t){return String(t||'').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^a-z0-9\u0600-\u06ff ]+/g,' ').replace(/\s+/g,' ').trim()}
+function posMap(p){return p==='CAM'?'CM':p==='DF'?'CB':p==='MF'?'CM':p==='FW'?'ST':p}
+function sval(r,age){return Math.max(20,Math.round(Math.pow(r-35,2)*1.2*(age<24?1.4:age>31?0.5:1)))}
+function buildSDB(v3){
+  var out=[],cl={};
+  fetch('data/clubs.json').then(function(r){return r.json()}).catch(function(){return []}).then(function(cs){
+    cs.forEach(function(c){cl[c.id]=c});
+    v3.forEach(function(p){var c=cl[p.club_id]||{},ca=c.id?AR.club(c):'',en=p.name,ar=AR.player(p),tr=AR.tr(p.name);
+      out.push({id:'v'+hs(p.id),n:ar,pos:posMap(p.position),r:p.overall,age:p.age||25,lg:p.id.split('-')[0],club:ca,nat:p.nationality,est:p.ratings_estimated,h:nrm(en+' '+ar+' '+tr+' '+(c.name||'')+' '+ca)})});
+    DATA.real.forEach(function(p){var c=byId[p.club_id];if(!c||!p.position)return;var r0=mul(hs(p.club_id+p.name)),rt=clamp(Math.round(TMEAN[c.tier]+gauss(r0)*3),30,80),ar=p.name_ar||AR.tr(p.name),age=p.birth_date?clamp(2026-(+p.birth_date.slice(0,4)),16,42):20+Math.floor(r0()*14);
+      out.push({id:'g'+hs(p.club_id+p.name),n:ar,pos:posMap(p.position),r:rt,age:age,lg:'eg',club:cname(c),nat:NAT[p.nationality]||'مصر',est:1,h:nrm(p.name+' '+ar+' '+(c.name||'')+' '+cname(c))})});
+    SDB=out;SLOAD=false;runSearch();
+  });
+}
+function ensureSDB(){
+  if(SDB||SLOAD)return;SLOAD=true;
+  fetch('data/players-real-v3.json').then(function(r){return r.json()}).then(buildSDB).catch(function(){SLOAD=false;var e=$('tres');if(e)e.textContent='مش قادر أحمّل قاعدة اللاعيبة.'});
+}
+function runSearch(){
+  var el=$('tres');if(!el)return;
+  if(!SDB){el.innerHTML='<div class="muted">جاري تحميل قاعدة اللاعيبة...</div>';ensureSDB();return}
+  var toks=nrm(TQ.q).split(' ').filter(Boolean);
+  if(!toks.length&&!TQ.pos&&!TQ.lg){el.innerHTML='<div class="muted">اكتب اسم عشان تدوّر.</div>';SR=[];return}
+  SR=SDB.filter(function(p){
+    if(TQ.pos&&p.pos!==TQ.pos)return false;if(TQ.lg&&p.lg!==TQ.lg)return false;
+    for(var i=0;i<toks.length;i++)if(p.h.indexOf(toks[i])<0)return false;return true;
+  }).sort(function(a,b){return b.r-a.r}).slice(0,40);
+  var open=windowOpen(),have={};C.sq.forEach(function(p){have[p.id]=1});
+  el.innerHTML=SR.length?SR.map(function(p,i){var pr=Math.round(sval(p.r,p.age)*1.15),has=have[p.id];
+    return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1">'+esc(p.n)+' <span class="muted">'+p.age+' سنة - '+esc(p.club)+'</span>'+(p.est?' <span class="tag">تقييم تقديري</span>':'')+'</span><span class="rt">'+p.r+'</span><button class="btn s" '+(open&&!has&&C.budget>=pr&&C.sq.length<32?'':'disabled')+' data-act="buy2" data-i="'+i+'">'+(has?'عندك':pr+' ألف')+'</button></div>'}).join(''):'<div class="muted">مفيش نتيجة.</div>';
+}
+function buySearch(i){
+  var p=SR[i];if(!p||!windowOpen())return;var pr=Math.round(sval(p.r,p.age)*1.15);
+  if(C.budget<pr||C.sq.length>=32||C.sq.some(function(q){return q.id===p.id}))return;
+  C.budget-=pr;C.sq.push({id:p.id,n:p.n,pos:p.pos,r:p.r,age:p.age,inj:0,v:sval(p.r,p.age),gen:0,no:1+Math.floor(Math.random()*30),nat:p.nat&&NAT[p.nat]||p.nat||'',sk:Math.floor(Math.random()*5),hr:Math.floor(Math.random()*5)});
+  C.news.unshift({h:'صفقة جديدة: '+p.n,b:p.pos+' من '+p.club+' بمبلغ '+pr+' ألف'});save();render();
+}
 function trView(){
   var open=windowOpen(),h='<h2>الانتقالات والمفاوضات</h2><div class="card">الرصيد: <b>'+C.budget+'</b> ألف - '+(open?'<span style="color:var(--g)">الباب مفتوح</span>':'<span class="tag">الباب مقفول (يفتح يوليو - أغسطس ويناير)</span>')+'</div>';
+  h+='<div class="card"><b>دوّر على لاعب</b><div class="muted">اكتب الاسم عربي أو إنجليزي (جزء من الاسم يكفي)، أو اسم النادي.</div><div class="row" style="margin-top:6px"><input id="ts" type="search" value="'+esc(TQ.q)+'" placeholder="مثال: صلاح، محمد، Rodri" style="flex:1;min-width:140px"><select id="tpos"><option value="">كل المراكز</option>'+['GK','CB','LB','RB','CDM','CM','LW','RW','ST'].map(function(x){return '<option'+(TQ.pos===x?' selected':'')+'>'+x+'</option>'}).join('')+'</select><select id="tlg"><option value="">كل الدوريات</option><option value="eg"'+(TQ.lg==='eg'?' selected':'')+'>الدوري المصري</option>'+[['eng.1','الإنجليزي'],['es.1','الإسباني'],['it.1','الإيطالي'],['de.1','الألماني'],['fr.1','الفرنسي']].map(function(x){return '<option value="'+x[0]+'"'+(TQ.lg===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></div><div id="tres" class="list" style="margin-top:8px"></div></div>';
   h+='<div class="card list"><b>لاعيبة في السوق</b>'+C.market.map(function(p,i){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1" class="tap" data-card="'+p.id+'">'+esc(p.n)+' <span class="muted">'+p.age+' سنة</span> '+tag(p)+'</span><span class="rt">'+p.r+'</span><button class="btn s" '+(open&&C.budget>=p.price&&C.sq.length<32?'':'disabled')+' data-act="buy" data-i="'+i+'">'+p.price+' ألف</button></div>'}).join('')+'</div>';
   h+='<div class="card list"><b>بيع لاعب</b>'+C.sq.slice().sort(function(a,b){return b.v-a.v}).map(function(p){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1" class="tap" data-card="'+p.id+'">'+esc(p.n)+'</span><span class="rt">'+p.r+'</span><button class="btn s" '+(open&&C.sq.length>20?'':'disabled')+' data-act="sell" data-id="'+p.id+'">بيع '+Math.round(p.v*0.8)+' ألف</button></div>'}).join('')+'</div>';
   return h;
@@ -414,11 +454,15 @@ function view(){
 function render(){
   nav();$('main').innerHTML=view();
   if(!C)fillClubs();
+  if(C&&tab==='transfers')runSearch();
 }
+document.addEventListener('input',function(e){var t=e.target;if(t.id==='ts'){TQ.q=t.value;runSearch()}});
 document.addEventListener('change',function(e){
   var t=e.target;
   if(t.id==='sg')fillClubs();
   if(t.id==='tk'){C.tk=t.value;render()}
+  if(t.id==='tpos'){TQ.pos=t.value;runSearch()}
+  if(t.id==='tlg'){TQ.lg=t.value;runSearch()}
   if(t.dataset&&t.dataset.slot!==undefined&&C){var x=xiOf().map(function(p){return p&&p.id});x[+t.dataset.slot]=t.value;C.xi=x;save();render()}
 });
 document.addEventListener('click',function(e){
@@ -432,6 +476,7 @@ document.addEventListener('click',function(e){
   else if(a==='simseason'){var n=0;while(C.phase==='play'&&n++<80)quickSim();tab='career';render()}
   else if(a==='auto'){C.xi=null;save();render()}
   else if(a==='buy'){var p=C.market[i];if(p&&windowOpen()&&C.budget>=p.price){C.budget-=p.price;var q=Object.assign({},p);delete q.price;C.sq.push(q);C.market.splice(i,1);C.news.unshift({h:'صفقة جديدة: '+p.n,b:p.pos+' بمبلغ '+p.price+' ألف'});save();render()}}
+  else if(a==='buy2')buySearch(i);
   else if(a==='sell'){var id=b.dataset.id,k=C.sq.findIndex(function(p){return p.id===id});if(k>=0&&windowOpen()&&C.sq.length>20){var pp=C.sq[k];C.budget+=Math.round(pp.v*0.8);C.sq.splice(k,1);C.news.unshift({h:'بيع '+pp.n,b:'اتباع بـ'+Math.round(pp.v*0.8)+' ألف'});save();render()}}
   else if(a==='accept'){var o=C.offers[i];if(o){C.club=o.club;C.budget=o.budget;C.news.unshift({h:'مدرب جديد لـ'+cname(byId[o.club]),b:'قبلت العرض.'});var r=mul(hs(o.club+C.year));C.sq=squadFor(o.club).map(function(p){p.inj=0;return p});newYear();tab='home';render()}}
   else if(a==='stay'){newYear();tab='home';render()}
