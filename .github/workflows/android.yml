@@ -32,6 +32,6 @@ jobs:
         run: |
           set -e
           APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
-          cp "$APK" dream-eleven.apk
-          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "Dream Eleven APK" --notes "Latest build."
-          gh release upload apk-latest dream-eleven.apk --clobber
+          cp "$APK" medan-ahlam.apk
+          gh release view apk-latest >/dev/null 2>&1 || gh release create apk-latest --title "Medan Ahlam APK" --notes "Latest build."
+          gh release upload apk-latest medan-ahlam.apk --clobber
