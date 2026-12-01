@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مود المدرب - ميدان الأحلام</title>
+<style>
+:root{--bg:#13231e;--p:#1b322a;--p2:#223d33;--ink:#eaf3ec;--ink2:#a9c4b5;--acc:#d1b685;--g:#8fc4aa;--red:#d49a9a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Cairo','Segoe UI',system-ui,sans-serif;overflow:hidden}
+#app{display:flex;height:100%;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+nav{width:25%;max-width:210px;min-width:130px;background:var(--p);display:flex;flex-direction:column;padding:8px;gap:6px;overflow-y:auto}
+.brand{font-weight:800;font-size:17px;color:var(--acc);padding:4px 6px}
+nav button{display:flex;align-items:center;gap:8px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 14px inherit;padding:10px;text-align:right;cursor:pointer}
+nav button.on{background:var(--p2);box-shadow:inset 3px 0 0 var(--acc)}
+nav .ic{font-size:17px}
+main{flex:1;overflow-y:auto;padding:12px 16px}
+h2{margin:0 0 10px;font-size:19px}
+.card{background:var(--p);border-radius:14px;padding:12px;margin-bottom:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;background:linear-gradient(140deg,#8fc4aa,#5a9b84);color:#10231d;font:800 15px inherit;padding:11px 22px;cursor:pointer}
+.btn.s{background:var(--p2);color:var(--ink);padding:7px 12px;font-size:12px}
+.muted{color:var(--ink2);font-size:12px}
+.pitch{position:relative;background:linear-gradient(#3f7c58,#4a8d63);border-radius:14px;height:min(70vh,330px);border:2px solid rgba(255,255,255,.35)}
+.slot{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:10px;font-weight:700;width:56px}
+.slot svg{display:block;margin:0 auto}
+.slot i{font-style:normal;display:block;background:rgba(10,24,20,.6);border-radius:6px;padding:0 3px;margin-top:1px}
+.list .it{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07)}
+.pos{background:var(--p2);border-radius:8px;padding:1px 7px;font-size:11px;font-weight:800;color:var(--acc);min-width:38px;text-align:center}
+.rt{font-weight:800;color:var(--g);min-width:26px}
+.tag{font-size:11px;border-radius:8px;padding:1px 7px;background:rgba(212,154,154,.2);color:var(--red)}
+.lock{opacity:.55}
+.news .n{border-right:3px solid var(--acc);padding:6px 10px;margin-bottom:8px;background:var(--p);border-radius:10px}
+input,select,textarea{background:var(--p2);color:var(--ink);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px;font:inherit}button:disabled{opacity:.4}.btn[disabled]{cursor:default}</style></head><body>
+<div id="app"><nav id="nav"></nav><main id="main">جاري التحميل...</main></div>
+<script src="coach.js?v=1"></script></body></html>
