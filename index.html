@@ -29,7 +29,46 @@ h2{margin:0 0 10px;font-size:19px}
 .tag{font-size:11px;border-radius:8px;padding:1px 7px;background:rgba(212,154,154,.2);color:var(--red)}
 .lock{opacity:.55}
 .news .n{border-right:3px solid var(--acc);padding:6px 10px;margin-bottom:8px;background:var(--p);border-radius:10px}
+
+#intro{position:fixed;inset:0;z-index:999;background:#070d0b;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;cursor:pointer;transition:opacity .5s}
+#intro.out{opacity:0;pointer-events:none}
+#intro .glow{position:absolute;width:140vmax;height:140vmax;left:50%;top:50%;margin:-70vmax 0 0 -70vmax;background:conic-gradient(from 0deg,rgba(209,182,133,0) 0deg,rgba(209,182,133,.22) 40deg,rgba(255,255,255,.12) 70deg,rgba(209,182,133,0) 120deg,rgba(209,182,133,0) 360deg);animation:spin 6s linear forwards;opacity:.9}
+#intro .halo{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.28),rgba(209,182,133,.08) 55%,transparent 70%);animation:pulse 5s ease-out forwards}
+#intro svg{position:relative;width:34vmin;height:34vmin;animation:zoom 5.6s cubic-bezier(.2,.6,.2,1) forwards;filter:drop-shadow(0 0 18px rgba(209,182,133,.55))}
+#intro h1{position:relative;margin:2vmin 0 0;font:800 7vmin 'Cairo','Segoe UI',sans-serif;letter-spacing:.04em;color:#f6efe0;text-shadow:0 0 18px rgba(209,182,133,.6);opacity:0;animation:fadeup 1.6s .9s ease-out forwards}
+#intro p{position:relative;margin:.6vmin 0 0;color:#d1b685;font:600 2.6vmin sans-serif;letter-spacing:.3em;opacity:0;animation:fadeup 1.4s 1.9s ease-out forwards}
+#intro small{position:absolute;bottom:3vmin;color:#7d8f86;font:12px sans-serif}
+@keyframes spin{from{transform:rotate(-60deg) scale(.8)}to{transform:rotate(60deg) scale(1.1)}}
+@keyframes pulse{0%{transform:scale(.5);opacity:0}30%{opacity:1}100%{transform:scale(1.5);opacity:.5}}
+@keyframes zoom{0%{transform:scale(.55);opacity:0}25%{opacity:1}100%{transform:scale(1.12);opacity:1}}
+@keyframes fadeup{from{opacity:0;transform:translateY(2vmin)}to{opacity:1;transform:none}}
 </style></head><body>
+<div id="intro"><div class="glow"></div><div class="halo"></div>
+<svg viewBox="0 0 100 100"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e3b8"/><stop offset="1" stop-color="#b08f4e"/></linearGradient></defs>
+<path d="M50 4 L88 16 V50 C88 74 70 90 50 97 C30 90 12 74 12 50 V16 Z" fill="#0f1d18" stroke="url(#gg)" stroke-width="3.5"/>
+<path d="M50 12 L80 21 V50 C80 69 66 82 50 88 C34 82 20 69 20 50 V21 Z" fill="none" stroke="#f6efe0" stroke-width="1" opacity=".7"/>
+<polygon points="50,24 54.5,36.5 68,37 57.5,45.5 61,58.5 50,51 39,58.5 42.5,45.5 32,37 45.5,36.5" fill="url(#gg)"/>
+<circle cx="50" cy="72" r="8.5" fill="#f6efe0" stroke="#0f1d18" stroke-width="1.2"/><path d="M50 66.5 L54 69.8 L52.6 74.6 H47.4 L46 69.8Z" fill="#0f1d18"/></svg>
+<h1>ميدان الأحلام</h1><p>MEDAN AHLAM</p><small>اضغط للتخطي</small></div>
+<script>
+(function(){
+var el=document.getElementById('intro');
+try{if(sessionStorage.getItem('de-intro')){el.remove();return}sessionStorage.setItem('de-intro','1')}catch(e){}
+var done=false;function end(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){el.remove()},600)}
+el.addEventListener('pointerdown',end);document.addEventListener('keydown',end);setTimeout(end,5600);
+/* synthesized rising whoosh (no external audio) */
+function whoosh(){try{
+ var A=new (window.AudioContext||window.webkitAudioContext)(),n=A.sampleRate*3,b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);
+ for(var i=0;i<n;i++)d[i]=Math.random()*2-1;
+ var s=A.createBufferSource();s.buffer=b;var f=A.createBiquadFilter();f.type='bandpass';f.Q.value=1.4;f.frequency.setValueAtTime(200,A.currentTime);f.frequency.exponentialRampToValueAtTime(5000,A.currentTime+2.4);
+ var g=A.createGain();g.gain.setValueAtTime(0.0001,A.currentTime);g.gain.exponentialRampToValueAtTime(0.35,A.currentTime+2.2);g.gain.exponentialRampToValueAtTime(0.0001,A.currentTime+3);
+ s.connect(f);f.connect(g);g.connect(A.destination);s.start();
+ var o=A.createOscillator(),og=A.createGain();o.type='sine';o.frequency.setValueAtTime(70,A.currentTime+2.2);o.frequency.exponentialRampToValueAtTime(40,A.currentTime+3.2);og.gain.setValueAtTime(0.0001,A.currentTime+2.2);og.gain.exponentialRampToValueAtTime(0.4,A.currentTime+2.3);og.gain.exponentialRampToValueAtTime(0.0001,A.currentTime+3.3);o.connect(og);og.connect(A.destination);o.start(A.currentTime+2.2);o.stop(A.currentTime+3.4);
+ if(A.state==='suspended')A.resume();
+}catch(e){}}
+whoosh();
+})();
+</script>
 <div id="app"><nav id="nav"></nav><main id="main"></main></div>
 <script>
 (function(){
