@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.dreameleven.app'
+    namespace 'com.medanahlam.app'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.dreameleven.app'
+        applicationId 'com.medanahlam.app'
         minSdk 23
         targetSdk 34
         versionCode 1
