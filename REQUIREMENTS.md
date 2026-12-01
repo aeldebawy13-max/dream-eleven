@@ -76,3 +76,9 @@ Missing career data may be filled with invented stints. Each stint carries sourc
 
 ## Added 1 Dec 2026, 8:21 AM: Legends
 A "Legends" section for retired players and players no longer in the 96 clubs. They keep season versions at the clubs where they played, shown in each club's history, with the same invented-label rules (source wikidata or invented, "مُختلَق" label on invented). Data: legends.json from the squad-correction task (not arrived). careers.json (2304 players keyed by wikidata_qid, stint sources wikidata / mixed / invented) arrived 7:57; 298 players have fully invented careers, invented clubs are random same-country picks, retired_year is mostly null so an in-game retirement age rule is needed. Mixed stints are labeled invented too. Key on qid. NOT BUILT.
+
+## Update 1 Dec 2026, 8:25 AM: squads v2 and legends
+- Default squad source is now data/players-real-v2.json (2858 players, 27-30 per club, 3+ GK each, flags current_verified / web_confirmed). Fallback order: v2, then players-real.json (v1), then the fictional pack. Caveat: 51% of players rest on an open Wikidata statement without a squad-list match (mostly reserves and youth), so squads are plausible, not certified rosters.
+- Match picker: a player plays only his own position. If a club has no player for a slot, it takes the best player from the same line (defender, midfielder, forward), never a goalkeeper outfield. 10 clubs lack at least one needed position in v2, so this fallback applies there.
+- data/legends.json (937 retired or moved-out players) is in the repo. Legends section NOT BUILT.
+- careers.json covers 2304 players keyed by qid. 1492 of the 2858 v2 players have no career record yet (they were not in v1). Their careers will be generated with the invented rules and labeled invented. careers.json is not in the repo yet (3.9 MB), to be added with the versions feature.
