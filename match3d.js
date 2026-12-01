@@ -192,7 +192,7 @@ function pickXI(squad){
 function mkPlayer(p,team,i){
   var s=SLOTS[i], sx=(team?1:-1);
   return {
-    id:p.id||('x'+team+i), name:p.name||('لاعب '+(i+1)), pos:p.position||'CM',
+    id:p.id||('x'+team+i), name:(window.AR&&!G.custom?AR.player(p):p.name)||('لاعب '+(i+1)), pos:p.position||'CM',
     team:team, slot:i, gk:(p.position==='GK'),
     base:{x:s[1]*L/2*sx, z:s[2]*W/2*(team?-1:1)},
     x:0,z:0,vx:0,vz:0,
@@ -662,6 +662,7 @@ function startMatch(){
   var cu=null;if(q.custom){try{cu=JSON.parse(localStorage.getItem('de-custom')||'null')}catch(e){}}
   var home=cu?cu.home:(clubById(q.home)||DATA.clubs.filter(function(c){return c.league_id==='eng.1'})[0]||DATA.clubs[0]);
   var away=cu?cu.away:(clubById(q.away)||DATA.clubs.filter(function(c){return c.id!==home.id})[0]);
+  if(!cu&&window.AR){home=Object.assign({},home,{short_name:AR.club(home)});away=Object.assign({},away,{short_name:AR.club(away)})}
   G.home=home; G.away=away; G.custom=!!cu; G.back=cu&&cu.back;
   var hx=pickXI(cu?cu.home.players:squadOf(home.id)), ax=pickXI(cu?cu.away.players:squadOf(away.id));
   var kA=kitMaterials(0x4f7f9a,0x1d2b33), kB=kitMaterials(0xb46a5c,0x2a1e1e);
@@ -683,7 +684,7 @@ function boot(){
   $('bd').textContent='المستوى: '+DF.n;$('bd').onclick=function(){var ks=['easy','normal','hard'];var nk=ks[(ks.indexOf(DK)+1)%3];try{localStorage.setItem('de-diff',nk)}catch(e){}location.href=location.pathname+'?diff='+nk+location.search.replace(/[?&]diff=[^&]*/,'').replace(/^\?/,'&')};
   $('bq').onclick=function(){Q=(Q+1)%3;applyQ();say('الجودة: '+(Q===2?'عالية':Q===1?'متوسطة':'خفيفة'),1800)};
   $('mb').onclick=function(){$('msg').classList.remove('on');G.paused=false};
-  loadData().then(startMatch).catch(function(e){
+  (window.AR?AR.load():Promise.resolve()).then(loadData).then(startMatch).catch(function(e){
     $('load').textContent='مشكلة في تحميل البيانات: '+e.message;
   });
 }
