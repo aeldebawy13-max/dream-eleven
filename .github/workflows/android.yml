@@ -21,7 +21,7 @@ jobs:
       - name: Stage web build into assets
         run: |
           mkdir -p android/app/src/main/assets
-          cp index.html match.html game3d.html match3d.js android/app/src/main/assets/
+          cp index.html match.html game3d.html match3d.js coach.html coach.js android/app/src/main/assets/
           cp -r data lib android/app/src/main/assets/
       - name: Build APK (debug-signed)
         working-directory: android
