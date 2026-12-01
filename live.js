@@ -18,9 +18,9 @@ function pickr(a){return a[Math.floor(R()*a.length)]}
 
 /* ---------- engine ---------- */
 function mkTeam(info){
-  var sq=info.squad.map(function(p){return {id:p.id,n:p.n,pos:p.pos,r:p.r,age:p.age,inj:p.inj>0,st:1,yc:0,out:false,gl:0,sh:0,rate:6}});
+  var sq=info.squad.map(function(p){return {id:p.id,n:p.n,pos:p.pos,r:p.r,age:p.age,inj:p.inj>0,st:Math.min(1,.7+.3*(p.fit==null?100:p.fit)/100),yc:0,out:false,gl:0,sh:0,rate:6}});
   var by={};sq.forEach(function(p){by[p.id]=p});
-  var T={id:info.id,name:info.name,sq:sq,on:[],form:'4-3-3',ment:1,press:1,tempo:1,subs:0,stat:{sh:0,sot:0,co:0,fo:0,yc:0,rc:0,pos:0},bestSlot:null};
+  var tc=info.tac||{m:1,p:1,t:1};var T={id:info.id,name:info.name,sq:sq,on:[],pk:info.pk,form:FORM[info.form]?info.form:'4-3-3',ment:tc.m,press:tc.p,tempo:tc.t,subs:0,stat:{sh:0,sot:0,co:0,fo:0,yc:0,rc:0,pos:0},bestSlot:null};
   var f=FORM[T.form],used={};
   f.forEach(function(s,i){var p=by[info.xi[i]];if(!p||p.pos!==s[0]||used[p.id])p=null;
     if(!p){sq.forEach(function(q){if(!used[q.id]&&!q.inj&&q.pos===s[0]&&(!p||q.r>p.r))p=q})}
@@ -136,7 +136,7 @@ function redCard(S,ti,p,second){
 }
 function penalty(S){
   var A=S.t[S.poss],B=S.t[1-S.poss];
-  var tk=A.on.slice().filter(function(p){return p.pos!=='GK'}).sort(function(a,b){return eff(b)-eff(a)})[0];
+  var tk=A.on.filter(function(p){return p.id===A.pk})[0]||A.on.slice().filter(function(p){return p.pos!=='GK'}).sort(function(a,b){return eff(b)-eff(a)})[0];
   ev(S,'ضربة جزاء لـ'+A.name+'!','t',S.poss,'🎯');A.stat.sh++;A.stat.sot++;
   if(R()<clamp(.76+(eff(tk)-grp(B,['GK']))*.004,.55,.9))goalFor(S,S.poss,tk,true);
   else{ev(S,'الحارس بيصد ضربة الجزاء من '+tk.n,'t',1-S.poss,'🧤');S.poss=1-S.poss;S.z=.12;S.fx='save'}
