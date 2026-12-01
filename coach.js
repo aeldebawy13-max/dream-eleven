@@ -308,10 +308,10 @@ function lineupView(){
   var x=xiOf(),h='<h2>التشكيلة 4-3-3</h2><div class="muted">كل لاعب بيلعب مركزه بس. البدل بعد كارت أحمر أو إصابة قبل الماتش بنفس المركز.</div><div class="card list">';
   SLOT.forEach(function(pos,i){
     var opts=C.sq.filter(function(p){return p.pos===pos&&!p.inj});
-    h+='<div class="it"><span class="pos">'+pos+'</span><select data-slot="'+i+'" style="flex:1">'+opts.map(function(p){return '<option value="'+p.id+'"'+(x[i]&&x[i].id===p.id?' selected':'')+'>'+esc(p.n)+' ('+p.r+')'+(p.gen?' - مولّد':'')+'</option>'}).join('')+'</select></div>';
+    h+='<div class="it"><span class="pos">'+pos+'</span><button class="btn s" data-card="'+(x[i]?x[i].id:'')+'">ℹ</button><select data-slot="'+i+'" style="flex:1">'+opts.map(function(p){return '<option value="'+p.id+'"'+(x[i]&&x[i].id===p.id?' selected':'')+'>'+esc(p.n)+' ('+p.r+')'+(p.gen?' - مولّد':'')+'</option>'}).join('')+'</select></div>';
   });
   h+='</div><div class="muted">المتوسط: '+Math.round(avgXI(x))+'</div><button class="btn s" data-act="auto">اختيار تلقائي</button>';
-  h+='<div class="card list"><b>الفريق كله ('+C.sq.length+')</b>'+C.sq.slice().sort(function(a,b){return b.r-a.r}).map(function(p){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1">'+esc(p.n)+' '+tag(p)+'</span><span class="muted">'+p.age+' سنة</span><span class="rt">'+p.r+'</span></div>'}).join('')+'</div>';
+  h+='<div class="card list"><b>الفريق كله ('+C.sq.length+')</b>'+C.sq.slice().sort(function(a,b){return b.r-a.r}).map(function(p){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1" class="tap" data-card="'+p.id+'">'+esc(p.n)+' '+tag(p)+'</span><span class="muted">'+p.age+' سنة</span><span class="rt">'+p.r+'</span></div>'}).join('')+'</div>';
   return h;
 }
 function medView(){
@@ -321,8 +321,8 @@ function medView(){
 function newsView(){return '<h2>الأخبار والجرايد</h2><div class="news">'+C.news.slice(0,40).map(function(n){return '<div class="n"><b>'+esc(n.h)+'</b><div class="muted">'+esc(n.b)+'</div></div>'}).join('')+'</div>'}
 function trView(){
   var open=windowOpen(),h='<h2>الانتقالات والمفاوضات</h2><div class="card">الرصيد: <b>'+C.budget+'</b> ألف - '+(open?'<span style="color:var(--g)">الباب مفتوح</span>':'<span class="tag">الباب مقفول (يفتح يوليو - أغسطس ويناير)</span>')+'</div>';
-  h+='<div class="card list"><b>لاعيبة في السوق</b>'+C.market.map(function(p,i){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1">'+esc(p.n)+' <span class="muted">'+p.age+' سنة</span> '+tag(p)+'</span><span class="rt">'+p.r+'</span><button class="btn s" '+(open&&C.budget>=p.price&&C.sq.length<32?'':'disabled')+' data-act="buy" data-i="'+i+'">'+p.price+' ألف</button></div>'}).join('')+'</div>';
-  h+='<div class="card list"><b>بيع لاعب</b>'+C.sq.slice().sort(function(a,b){return b.v-a.v}).map(function(p){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1">'+esc(p.n)+'</span><span class="rt">'+p.r+'</span><button class="btn s" '+(open&&C.sq.length>20?'':'disabled')+' data-act="sell" data-id="'+p.id+'">بيع '+Math.round(p.v*0.8)+' ألف</button></div>'}).join('')+'</div>';
+  h+='<div class="card list"><b>لاعيبة في السوق</b>'+C.market.map(function(p,i){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1" class="tap" data-card="'+p.id+'">'+esc(p.n)+' <span class="muted">'+p.age+' سنة</span> '+tag(p)+'</span><span class="rt">'+p.r+'</span><button class="btn s" '+(open&&C.budget>=p.price&&C.sq.length<32?'':'disabled')+' data-act="buy" data-i="'+i+'">'+p.price+' ألف</button></div>'}).join('')+'</div>';
+  h+='<div class="card list"><b>بيع لاعب</b>'+C.sq.slice().sort(function(a,b){return b.v-a.v}).map(function(p){return '<div class="it"><span class="pos">'+p.pos+'</span><span style="flex:1" class="tap" data-card="'+p.id+'">'+esc(p.n)+'</span><span class="rt">'+p.r+'</span><button class="btn s" '+(open&&C.sq.length>20?'':'disabled')+' data-act="sell" data-id="'+p.id+'">بيع '+Math.round(p.v*0.8)+' ألف</button></div>'}).join('')+'</div>';
   return h;
 }
 function careerView(){
