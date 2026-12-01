@@ -101,3 +101,7 @@ After every finished season, job offers come, based on what he achieved with the
 - Much bigger player database (tens of thousands, all leagues with published squad lists, loaded per league on demand). NOT BUILT (needs data tasks).
 - Commentary voices: 32 original Egyptian-Arabic lines written; audio files pending from main (tools speak). Player code BUILT (plays audio/<event><n>.mp3, skips missing files).
 - Calm colors only.
+
+## 9. Audio and intro (1 Dec)
+- audio/real1-3.mp3: three short cuts of a REAL voice clip (a friend of Ahmed, used with his OK, private game). real1 "الشغف في قلبه، القتال حتى اللحظات الأخيرة" (second-half goals, ~25%), real2/real3 (full time, ~40%). The other 31 commentary clips are generated voices (original, not a real person).
+- Crowd loop is synthesized. Intro is original art with a synthesized whoosh.
